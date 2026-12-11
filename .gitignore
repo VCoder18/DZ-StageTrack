@@ -1,0 +1,33 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.db
+*.sqlite3
+
+# --- Node ---
+node_modules/
+dist/
+.vite/
+coverage/
+
+# --- Env / secrets ---
+.env
+.env.local
+.env.*.local
+
+# --- Editors / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# --- Travail local, jamais versionné ---
+KANBAN.md
+UML.md
+diagrams/
+_prototype/
