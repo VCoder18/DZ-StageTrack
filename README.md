@@ -49,7 +49,11 @@ cp .env.example .env
 
 ## Suivi de projet
 
-Tableau Kanban public : _(à ajouter à la fin de la semaine 1)_
+Tableau Kanban public (2 sprints, 4 colonnes : À faire · En cours · En revue ·
+Terminé) : <https://trello.com/b/Xe0oFdtk/dz-stagetrack-sprint-board>
+
+Une carte par ticket, avec ses critères d'acceptation dans la description, un
+label de sprint, un label de domaine et un label de membre.
 
 ## Documentation
 
