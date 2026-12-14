@@ -14,9 +14,9 @@ Projet de Génie Logiciel — 2026
 
 | Membre | Rôle |
 | --- | --- |
-| _(à compléter)_ | |
-| _(à compléter)_ | |
-| _(à compléter)_ | |
+| Badreddine SAIDANI | UI/UX Designer & Frontend Developer |
+| Ali BELLACHE | Backend Developer & Database Administrator |
+| Abdelmalek ALLAOUA | SCRUM Master, Product Owner, QA Tester |
 
 ## Sujet
 
