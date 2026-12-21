@@ -49,12 +49,20 @@ cp .env.example .env
 
 ## Suivi de projet
 
-Tableau Scrum public (2 sprints, backlog produit + 4 colonnes : À faire · En
-cours · En revue · Terminé) : <https://trello.com/b/Xe0oFdtk/dz-stagetrack-sprint-board>
+Tableau Scrum public — 2 Sprints, Backlog produit pour le Sprint 2 puis 4 colonnes
+(À faire · En cours · En revue · Terminé) :
+<https://trello.com/b/Xe0oFdtk/dz-stagetrack-sprint-board>
 
-Chaque carte est une histoire utilisateur (ou un socle technique / livrable)
-estimée en points Fibonacci, avec ses critères d'acceptation dans la
-description, un label de sprint, un label d'épique et un responsable assigné.
+Ce board public est le miroir conforme du suivi de travail sur Jira Free, qui utilise
+la hiérarchie native **Epic > Story / Task > Sub-task** : 8 Epics, 17 Stories
+(`US-xx`), 7 Tasks socle technique (`EN-xx`) et 6 Tasks livrables (`LIV-xx`). Chaque
+Story ou Task est estimée en Story Points (Fibonacci 1, 2, 3, 5, 8), découpée en
+Sub-tasks par discipline (Design, Backend, Frontend, Tests, Docs) et assignée à un
+membre ; sa description contient Story, Why, Acceptance Criteria et Tech hint.
+
+Story Points : 55 au Sprint 1, 54 au Sprint 2. Règles d'équipe : un item = une branche
+= une PR, mergée seulement si la CI est verte et après relecture d'un autre membre ;
+pas de commit direct sur `main`.
 
 ## Documentation
 
