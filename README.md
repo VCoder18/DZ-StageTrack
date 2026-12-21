@@ -68,6 +68,12 @@ Story Points : 55 au Sprint 1, 54 au Sprint 2. Règles d'équipe : un item = une
 = une PR, mergée seulement si la CI est verte et après relecture d'un autre membre ;
 pas de commit direct sur `main`.
 
+Priorités Jira (mots-clés anglais) : `Highest` pour le chemin critique et le socle
+bloquant, `High` pour les fonctionnalités cœur et les livrables obligatoires du cahier
+des charges, `Medium` pour le confort, le différenciant et la démo (aucun `Low`) ;
+chaque Sub-task reprend la priorité de son parent et chaque Epic celle de son item le
+plus prioritaire.
+
 ## Documentation
 
 Dans `/docs` : modélisation UML, décisions d'architecture, guide de
