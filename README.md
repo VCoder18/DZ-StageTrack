@@ -74,6 +74,48 @@ des charges, `Medium` pour le confort, le différenciant et la démo (aucun `Low
 chaque Sub-task reprend la priorité de son parent et chaque Epic celle de son item le
 plus prioritaire.
 
+## Convention Git & GitHub
+
+Le dépôt suit **GitHub Flow** : `main` est toujours déployable. Tout changement
+part d'une branche courte créée depuis `main` à jour, passe par une Pull Request,
+puis est fusionné après CI verte et relecture d'un autre membre.
+
+### Branches
+
+Une branche = un item = une PR. Le nom suit le format :
+
+```text
+<type>/<slug>
+```
+
+| Élément | Règle |
+| --- | --- |
+| `<type>` | `feat` (fonctionnalité), `fix` (correction), `docs` (documentation), `refactor`, `test`, `ci`, `chore` (socle technique / maintenance) |
+| `<slug>` | résumé court en minuscules, mots séparés par `-`, sans accents ni espaces |
+
+Exemples : `feat/auth-login`, `chore/backend-init`,
+`fix/score-offre`, `docs/rapport-sprint`.
+
+- Créer la branche depuis `main` à jour et la garder courte.
+- Une seule branche par item ; la supprimer après la fusion.
+
+### Commits
+
+Format **Conventional Commits** : `<type>(<scope>): <sujet>` (le scope est
+facultatif). Sujet à l'impératif, court, sans point final ; le corps explique
+le pourquoi.
+
+Exemples : `feat(auth): ajout de la connexion par e-mail`,
+`chore(backend): initialisation de l'architecture en couches`.
+
+### Pull Requests
+
+- Titre au format Conventional Commits : `feat(auth): connexion par e-mail`.
+- Description : quoi, pourquoi, comment tester.
+- Fusion autorisée seulement avec une relecture d'un autre membre et la CI
+  verte ; supprimer la branche après le merge.
+- Aucun commit direct sur `main`.
+
 ## Documentation
 
 Dans `/docs` : modélisation UML, décisions d'architecture, guide de
