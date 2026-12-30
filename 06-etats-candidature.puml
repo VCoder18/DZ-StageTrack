@@ -1,0 +1,30 @@
+@startuml
+title Diagramme d'états-transitions — Candidature
+
+state RECEIVED
+state UNDER_REVIEW
+state INTERVIEW
+state ACCEPTED
+state REJECTED
+
+[*] --> RECEIVED : candidature envoyée (1 clic)
+RECEIVED --> UNDER_REVIEW : étude du dossier
+RECEIVED --> REJECTED : refus
+UNDER_REVIEW --> INTERVIEW : convocation
+UNDER_REVIEW --> REJECTED : refus
+INTERVIEW --> ACCEPTED : accord des deux parties
+INTERVIEW --> REJECTED : refus après entretien
+ACCEPTED --> [*]
+REJECTED --> [*]
+
+note bottom of ACCEPTED
+  État terminal : aucune transition
+  sortante n'est autorisée.
+end note
+
+note bottom of REJECTED
+  État terminal : aucune transition
+  sortante n'est autorisée.
+end note
+
+@enduml
