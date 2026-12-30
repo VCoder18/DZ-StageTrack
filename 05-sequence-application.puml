@@ -1,52 +1,52 @@
 @startuml
-title Diagramme de séquence — Candidature et traitement
+title Sequence diagram — Application and processing
 
-actor "Étudiant" as E
-actor "Entreprise" as En
-participant "Frontend React" as F
-participant "API FastAPI" as A
-participant "Service candidatures" as S
+actor "Student" as E
+actor "Company" as En
+participant "React Frontend" as F
+participant "FastAPI API" as A
+participant "Applications service" as S
 participant "PostgreSQL" as P
 
-E -> F : clique « Postuler »
+E -> F : clicks "Apply"
 F -> A : POST /api/offers/{id}/applications (JWT)
-A -> A : RBAC étudiant
-A -> S : create_application(offre, étudiant)
-S -> P : SELECT offre, écoles ciblées, candidature existante
-P --> S : offre, ciblage, doublon éventuel
+A -> A : student RBAC
+A -> S : create_application(offer, student)
+S -> P : SELECT offer, targeted schools, existing application
+P --> S : offer, targeting, possible duplicate
 
-alt offre non publiée
-  S --> A : offre fermée
-  A --> F : 409 offre fermée
-else école de l'étudiant non ciblée
-  S --> A : inéligible
-  A --> F : 403 école non éligible
-else candidature déjà existante
-  S --> A : doublon
-  A --> F : 409 candidature existante
-else éligible et première candidature
+alt offer not published
+  S --> A : offer closed
+  A --> F : 409 offer closed
+else student's school not targeted
+  S --> A : ineligible
+  A --> F : 403 ineligible school
+else application already exists
+  S --> A : duplicate
+  A --> F : 409 existing application
+else eligible and first application
   S -> P : INSERT application (RECEIVED) + application_events
-  P --> S : candidature créée
-  S --> A : 201 candidature reçue
-  A --> F : 201 candidature reçue
+  P --> S : application created
+  S --> A : 201 application received
+  A --> F : 201 application received
 end
 
-En -> F : ouvre le suivi et change le statut
+En -> F : opens tracking and changes status
 F -> A : PATCH /api/applications/{id}/status
-A -> S : ensure_transition(statut_actuel, statut_demandé)
+A -> S : ensure_transition(current_status, requested_status)
 
-alt transition interdite
-  S --> A : refus
-  A --> F : 409 transition interdite
-else transition autorisée
+alt forbidden transition
+  S --> A : rejected
+  A --> F : 409 forbidden transition
+else allowed transition
   S -> P : UPDATE application + INSERT application_events
   P --> S : ok
-  S --> A : 200 nouveau statut
-  A --> F : 200 nouveau statut
+  S --> A : 200 new status
+  A --> F : 200 new status
 end
 
-opt candidature acceptée ou refusée
-  A -> E : notification (état terminal)
+opt application accepted or rejected
+  A -> E : notification (terminal state)
 end
 
 @enduml

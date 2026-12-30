@@ -1,27 +1,27 @@
 @startuml
-title Diagramme de déploiement
+title Deployment diagram
 
-node "Navigateur" {
-  artifact "Application\nReact + Vite\n(build statique)" as App
+node "Browser" {
+  artifact "React + Vite\napplication\n(static build)" as App
 }
 
-node "Vercel – offre gratuite" {
-  artifact "CDN / hébergement\nstatique\nstagetrack.vercel.app" as CDN
+node "Vercel — free tier" {
+  artifact "CDN / static\nhosting\nstagetrack.vercel.app" as CDN
 }
 
-node "Render – Web Service gratuit" {
-  component "API FastAPI /\nUvicorn\nJWT, RBAC,\nOpenAPI /docs" as API
+node "Render — free Web Service" {
+  component "FastAPI /\nUvicorn API\nJWT, RBAC,\nOpenAPI /docs" as API
 }
 
-node "Neon / Supabase – PostgreSQL gratuit" {
-  database "Base PostgreSQL\nusers, offers,\napplications..." as DB
+node "Neon / Supabase — free PostgreSQL" {
+  database "PostgreSQL\ndatabase\nusers, offers,\napplications..." as DB
 }
 
-node "api.github.com\n(profil public)" as GH
+node "api.github.com\n(public profile)" as GH
 
 App --> CDN : HTTPS
 CDN --> API : REST / JSON\nAuthorization: Bearer
 API --> DB : TLS / psycopg 3
-API --> GH : HTTPS, timeout 5 s
+API --> GH : HTTPS, 5 s timeout
 
 @enduml

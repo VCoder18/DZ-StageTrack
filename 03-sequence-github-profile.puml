@@ -1,39 +1,39 @@
 @startuml
-title Diagramme de séquence — Profil étudiant et enrichissement GitHub
+title Sequence diagram — Student profile and GitHub enrichment
 
-actor "Étudiant" as E
-participant "Frontend React" as F
-participant "API FastAPI" as A
-participant "Service compétences" as S
+actor "Student" as E
+participant "React Frontend" as F
+participant "FastAPI API" as A
+participant "Skills service" as S
 participant "PostgreSQL" as P
 participant "api.github.com" as G
 
-E -> F : enregistre son profil (compétences, école...)
+E -> F : saves profile (skills, school...)
 F -> A : PUT /api/students/me (JWT)
-A -> A : validation Pydantic + RBAC étudiant
-A -> S : normalize_all(compétences)
-S --> A : tags canoniques (js -> javascript)
-A -> P : remplace profil, formations, expériences, tags
+A -> A : Pydantic validation + student RBAC
+A -> S : normalize_all(skills)
+S --> A : canonical tags (js -> javascript)
+A -> P : replaces profile, education, experience, tags
 P --> A : OK
 A --> F : 200 StudentProfileOut
 
-E -> F : clique « Enrichir depuis GitHub »
+E -> F : clicks "Enrich from GitHub"
 F -> A : GET /api/students/me/github
 A -> P : SELECT github_cache WHERE username
 
-alt cache de moins de 24 h
-  P --> A : payload frais
+alt cache younger than 24 h
+  P --> A : fresh payload
   A --> F : 200 {source: "cache"}
-else cache absent ou expiré
+else cache missing or expired
   A -> G : GET /users/{login} + /repos (timeout 5 s)
-  alt GitHub répond
-    G --> A : profil + dépôts
+  alt GitHub responds
+    G --> A : profile + repositories
     A -> P : UPSERT github_cache
     A --> F : 200 {source: "github"}
-  else erreur / timeout / rate limit
-    alt cache périmé disponible
-      A --> F : 200 {source: "stale"} (données anciennes)
-    else aucun cache
+  else error / timeout / rate limit
+    alt stale cache available
+      A --> F : 200 {source: "stale"} (old data)
+    else no cache
       A --> F : 200 {source: "unavailable"}
     end
   end

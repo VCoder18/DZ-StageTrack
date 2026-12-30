@@ -1,5 +1,5 @@
 @startuml
-title Diagramme d'états-transitions — Candidature
+title State transition diagram — Application
 
 state RECEIVED
 state UNDER_REVIEW
@@ -7,24 +7,24 @@ state INTERVIEW
 state ACCEPTED
 state REJECTED
 
-[*] --> RECEIVED : candidature envoyée (1 clic)
-RECEIVED --> UNDER_REVIEW : étude du dossier
-RECEIVED --> REJECTED : refus
-UNDER_REVIEW --> INTERVIEW : convocation
-UNDER_REVIEW --> REJECTED : refus
-INTERVIEW --> ACCEPTED : accord des deux parties
-INTERVIEW --> REJECTED : refus après entretien
+[*] --> RECEIVED : application submitted (1 click)
+RECEIVED --> UNDER_REVIEW : application review
+RECEIVED --> REJECTED : rejection
+UNDER_REVIEW --> INTERVIEW : interview invitation
+UNDER_REVIEW --> REJECTED : rejection
+INTERVIEW --> ACCEPTED : agreement from both parties
+INTERVIEW --> REJECTED : rejection after interview
 ACCEPTED --> [*]
 REJECTED --> [*]
 
 note bottom of ACCEPTED
-  État terminal : aucune transition
-  sortante n'est autorisée.
+  Terminal state: no outgoing
+  transition is allowed.
 end note
 
 note bottom of REJECTED
-  État terminal : aucune transition
-  sortante n'est autorisée.
+  Terminal state: no outgoing
+  transition is allowed.
 end note
 
 @enduml

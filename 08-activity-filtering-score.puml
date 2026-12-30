@@ -1,47 +1,47 @@
 @startuml
-title Diagramme d'activité — Filtrage par école et calcul du score
+title Activity diagram — School filtering and score computation
 
 start
-:Ouvrir la liste des offres;
+:Open the offers list;
 
-if (Utilisateur entreprise ?) then (oui)
-  :Retourner ses offres + nombre de candidatures;
-  :Réponse JSON;
+if (Company user?) then (yes)
+  :Return its offers + application counts;
+  :JSON response;
   stop
-else (non)
-  :Charger les offres actives;
+else (no)
+  :Load active offers;
 endif
 
 repeat
-  :Pour chaque offre;
-  if (Liste de compétences exigées vide ?) then (oui)
-    :score = 0\nmatched = missing = vide;
-  else (non)
-    :Normaliser les deux listes\ncasse, espaces, alias;
-    :Intersection des tags;
-    :score = round(100 ×\n|inclus| / |exigés|);
+  :For each offer;
+  if (Required skills list empty?) then (yes)
+    :score = 0\nmatched = missing = empty;
+  else (no)
+    :Normalize both lists\ncase, spaces, aliases;
+    :Tag intersection;
+    :score = round(100 ×\n|matched| / |required|);
   endif
 
-  if (L'offre cible des écoles ?) then (non)
-    :eligible = vrai;
-  else (oui)
-    if (L'école de l'étudiant\nest dans la liste ?) then (oui)
-      :eligible = vrai;
-    else (non)
-      :eligible = faux;
+  if (Offer targets schools?) then (no)
+    :eligible = true;
+  else (yes)
+    if (Student's school\nis in the list?) then (yes)
+      :eligible = true;
+    else (no)
+      :eligible = false;
     endif
   endif
 
-  if (A déjà postulé ?) then (oui)
-    :already_applied = vrai;
-  else (non)
-    :already_applied = faux;
+  if (Already applied?) then (yes)
+    :already_applied = true;
+  else (no)
+    :already_applied = false;
   endif
 
-  :Construire l'élément :\nscore, matched, missing,\neligible, already_applied;
-repeat while (Pour chaque offre) is (autre offre) not (toutes traitées)
+  :Build the item:\nscore, matched, missing,\neligible, already_applied;
+repeat while (For each offer) is (another offer) not (all processed)
 
-:Réponse JSON;
+:JSON response;
 stop
 
 @enduml

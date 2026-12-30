@@ -1,36 +1,36 @@
 @startuml
-title Diagramme d'activité — Publication d'une offre et ciblage des écoles
+title Activity diagram — Publishing an offer and targeting schools
 
 start
-if (Rôle entreprise ?) then (non)
-  :403 : accès refusé;
+if (Company role?) then (no)
+  :403: access denied;
   stop
-else (oui)
+else (yes)
 endif
 
-label saisie
-:Saisir titre, description, ville, durée, compétences;
-if (Saisie valide ?) then (non)
-  :Afficher les erreurs champ par champ;
-  goto saisie
-else (oui)
-  :Normaliser les compétences casse, espaces, alias;
+label input
+:Enter title, description, city, duration, skills;
+if (Valid input?) then (no)
+  :Show errors field by field;
+  goto input
+else (yes)
+  :Normalize skills case, spaces, aliases;
 endif
 
-label ciblage
-if (Écoles ciblées ?) then (toutes)
-  :Enregistrer l'offre + offer_skills;
-else (une liste)
-  if (Toutes les écoles existent ?) then (non)
-    :422 : école inconnue;
-    goto ciblage
-  else (oui)
-    :Enregistrer l'offre + offer_skills + offer_targetings;
+label targeting
+if (Targeted schools?) then (all)
+  :Save the offer + offer_skills;
+else (a list)
+  if (All schools exist?) then (no)
+    :422: unknown school;
+    goto targeting
+  else (yes)
+    :Save the offer + offer_skills + offer_targetings;
   endif
 endif
 
-:Statut = PUBLISHED;
-:Offre visible par les étudiants concernés;
+:Status = PUBLISHED;
+:Offer visible to the relevant students;
 stop
 
 @enduml
