@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Palette Radix (https://www.radix-ui.com/colors) */
+    --radix-slate-1: 252 252 253;
+    --radix-slate-2: 249 249 251;
+    --radix-slate-3: 240 240 243;
+    --radix-slate-4: 232 232 236;
+    --radix-slate-5: 224 225 230;
+    --radix-slate-6: 217 217 224;
+    --radix-slate-7: 205 206 214;
+    --radix-slate-8: 185 187 198;
+    --radix-slate-9: 139 141 152;
+    --radix-slate-10: 128 131 141;
+    --radix-slate-11: 96 100 108;
+    --radix-slate-12: 28 32 36;
+
+    --radix-iris-1: 253 253 255;
+    --radix-iris-2: 248 248 255;
+    --radix-iris-3: 240 241 254;
+    --radix-iris-4: 230 231 255;
+    --radix-iris-5: 218 220 255;
+    --radix-iris-6: 203 205 255;
+    --radix-iris-7: 184 186 248;
+    --radix-iris-8: 155 158 240;
+    --radix-iris-9: 91 91 214;
+    --radix-iris-10: 81 81 205;
+    --radix-iris-11: 87 83 198;
+    --radix-iris-12: 39 41 98;
+
+    --radix-red-1: 255 252 252;
+    --radix-red-2: 255 247 247;
+    --radix-red-3: 254 235 236;
+    --radix-red-4: 255 219 220;
+    --radix-red-5: 255 205 206;
+    --radix-red-6: 253 189 190;
+    --radix-red-7: 244 169 170;
+    --radix-red-8: 235 142 144;
+    --radix-red-9: 229 72 77;
+    --radix-red-10: 220 62 66;
+    --radix-red-11: 206 44 49;
+    --radix-red-12: 100 23 35;
+
+    --radix-jade-1: 251 254 253;
+    --radix-jade-2: 244 251 247;
+    --radix-jade-3: 230 247 237;
+    --radix-jade-4: 214 241 227;
+    --radix-jade-5: 195 233 215;
+    --radix-jade-6: 172 222 200;
+    --radix-jade-7: 139 206 182;
+    --radix-jade-8: 86 186 159;
+    --radix-jade-9: 41 163 131;
+    --radix-jade-10: 38 153 123;
+    --radix-jade-11: 32 131 104;
+    --radix-jade-12: 29 59 49;
+
+    --radix-amber-1: 254 253 251;
+    --radix-amber-2: 254 251 233;
+    --radix-amber-3: 255 247 194;
+    --radix-amber-4: 255 238 156;
+    --radix-amber-5: 251 229 119;
+    --radix-amber-6: 243 214 115;
+    --radix-amber-7: 233 193 98;
+    --radix-amber-8: 226 163 54;
+    --radix-amber-9: 255 197 61;
+    --radix-amber-10: 255 186 24;
+    --radix-amber-11: 171 100 0;
+    --radix-amber-12: 79 52 34;
+
+    /* Rôles sémantiques (shadcn) */
+    --white: 255 255 255;
+    --background: var(--radix-slate-1);
+    --foreground: var(--radix-slate-12);
+    --card: var(--white);
+    --card-foreground: var(--foreground);
+    --popover: var(--white);
+    --popover-foreground: var(--foreground);
+    --primary: var(--radix-iris-9);
+    --primary-foreground: var(--white);
+    --secondary: var(--radix-slate-3);
+    --secondary-foreground: var(--radix-slate-12);
+    --muted: var(--radix-slate-3);
+    --muted-foreground: var(--radix-slate-11);
+    --accent: var(--radix-iris-3);
+    --accent-foreground: var(--radix-iris-11);
+    --destructive: var(--radix-red-9);
+    --destructive-foreground: var(--white);
+    --success: var(--radix-jade-9);
+    --success-foreground: var(--white);
+    --warning: var(--radix-amber-9);
+    --warning-foreground: var(--radix-amber-12);
+    --border: var(--radix-slate-6);
+    --input: var(--radix-slate-6);
+    --ring: var(--radix-iris-8);
+    --radius: 0.625rem;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: rgb(var(--background));
+    color: rgb(var(--foreground));
+    font-family: "Inter Tight", Inter, ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: rgb(var(--radix-iris-4));
+    color: rgb(var(--radix-iris-12));
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--ring));
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
