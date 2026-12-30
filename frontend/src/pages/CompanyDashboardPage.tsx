@@ -3,9 +3,9 @@ import { PagePlaceholder } from "@/components/PagePlaceholder";
 export default function CompanyDashboardPage() {
   return (
     <PagePlaceholder
-      eyebrow="Espace entreprise"
-      title="Tableau de bord"
-      description="Pilotez vos offres et suivez les candidatures reçues."
+      eyebrow="Company space"
+      title="Dashboard"
+      description="Manage your offers and track received applications."
     />
   );
 }

@@ -70,7 +70,7 @@
     --radix-amber-11: 171 100 0;
     --radix-amber-12: 79 52 34;
 
-    /* Rôles sémantiques (shadcn) */
+    /* Semantic roles (shadcn) */
     --white: 255 255 255;
     --background: var(--radix-slate-1);
     --foreground: var(--radix-slate-12);

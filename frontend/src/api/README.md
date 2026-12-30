@@ -1,3 +1,3 @@
-# Client API
+# API client
 
-Le client HTTP central (JWT Bearer, gestion des 401 et des erreurs réseau) sera ajouté ici.
+The central HTTP client (JWT Bearer, 401 handling and network errors) will be added here.

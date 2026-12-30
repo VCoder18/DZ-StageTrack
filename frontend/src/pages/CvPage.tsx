@@ -3,9 +3,9 @@ import { PagePlaceholder } from "@/components/PagePlaceholder";
 export default function CvPage() {
   return (
     <PagePlaceholder
-      eyebrow="Espace étudiant"
-      title="Mon CV"
-      description="Ajoutez vos formations et expériences, prévisualisez et imprimez votre CV."
+      eyebrow="Student space"
+      title="My CV"
+      description="Add your education and experience, preview and print your CV."
     />
   );
 }

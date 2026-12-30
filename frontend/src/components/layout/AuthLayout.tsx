@@ -6,23 +6,23 @@ import { BrandMark } from "@/components/brand/BrandMark";
 const FEATURES = [
   {
     icon: ShieldCheck,
-    label: "Offres réservées aux écoles partenaires",
+    label: "Offers reserved for partner schools",
   },
   {
     icon: Layers,
-    label: "Score de correspondance automatique",
+    label: "Automatic match score",
   },
   {
     icon: Clock3,
-    label: "Suivi clair de chaque candidature",
+    label: "Clear tracking for every application",
   },
 ];
 
 export function AuthLayout() {
   const { pathname } = useLocation();
-  const isLogin = pathname.startsWith("/connexion");
-  const switchLabel = isLogin ? "Créer un compte" : "Se connecter";
-  const switchTo = isLogin ? "/inscription" : "/connexion";
+  const isLogin = pathname.startsWith("/login");
+  const switchLabel = isLogin ? "Create an account" : "Sign in";
+  const switchTo = isLogin ? "/register" : "/login";
 
   return (
     <div className="min-h-screen bg-background lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
@@ -31,7 +31,7 @@ export function AuthLayout() {
           <Link
             to="/"
             className="rounded-md focus-visible:outline-none"
-            aria-label="Accueil StageTrack"
+            aria-label="StageTrack home"
           >
             <BrandMark />
           </Link>
@@ -47,7 +47,7 @@ export function AuthLayout() {
           <Link
             to="/"
             className="rounded-md focus-visible:outline-none"
-            aria-label="Accueil StageTrack"
+            aria-label="StageTrack home"
           >
             <BrandMark />
           </Link>
@@ -69,13 +69,13 @@ export function AuthLayout() {
           <div className="relative">
             <BrandMark tone="onDark" />
             <p className="mt-10 inline-flex items-center rounded-full bg-white/10 px-3 py-1 text-[13px] font-medium text-white ring-1 ring-inset ring-white/15">
-              Plateforme stages &amp; PFE · Algérie
+              Internship &amp; PFE platform · Algeria
             </p>
             <h1 className="mt-5 max-w-lg text-[35px] font-bold leading-10 tracking-[-0.01em]">
-              Le stage qui vous correspond, suivi de bout en bout.
+              The internship that fits you, tracked from start to finish.
             </h1>
             <p className="mt-3 max-w-md text-base leading-relaxed text-iris-1/90">
-              Offres réservées aux écoles partenaires, candidatures structurées, étapes claires.
+              Offers reserved for partner schools, structured applications, clear steps.
             </p>
           </div>
 

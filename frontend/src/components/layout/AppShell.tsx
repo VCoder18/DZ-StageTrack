@@ -23,20 +23,20 @@ interface NavItem {
 
 const NAV_ITEMS: Record<Role, NavItem[]> = {
   student: [
-    { to: "/offres", label: "Offres de stage", icon: Search },
-    { to: "/candidatures", label: "Mes candidatures", icon: Layers },
-    { to: "/profil", label: "Mon profil / CV", icon: UserRound },
+    { to: "/offers", label: "Internship offers", icon: Search },
+    { to: "/applications", label: "My applications", icon: Layers },
+    { to: "/profile", label: "My profile / CV", icon: UserRound },
   ],
   company: [
-    { to: "/entreprise", label: "Tableau de bord", icon: LayoutDashboard, end: true },
-    { to: "/entreprise/offres/nouvelle", label: "Publier une offre", icon: PlusCircle },
-    { to: "/entreprise/profil", label: "Profil entreprise", icon: Building2 },
+    { to: "/company", label: "Dashboard", icon: LayoutDashboard, end: true },
+    { to: "/company/offers/new", label: "Post an offer", icon: PlusCircle },
+    { to: "/company/profile", label: "Company profile", icon: Building2 },
   ],
 };
 
 const ROLE_LABEL: Record<Role, string> = {
-  student: "Espace étudiant",
-  company: "Espace entreprise",
+  student: "Student space",
+  company: "Company space",
 };
 
 export function AppShell({ role }: { role: Role }) {
@@ -60,9 +60,9 @@ function Sidebar({ role }: { role: Role }) {
       <div className="flex flex-col gap-3 px-4 py-3 md:h-full md:gap-0 md:px-5 md:py-6">
         <div className="flex items-center justify-between gap-3">
           <Link
-            to={role === "student" ? "/offres" : "/entreprise"}
+            to={role === "student" ? "/offers" : "/company"}
             className="rounded-md focus-visible:outline-none"
-            aria-label="Accueil StageTrack"
+            aria-label="StageTrack home"
           >
             <BrandMark />
           </Link>
@@ -77,13 +77,13 @@ function Sidebar({ role }: { role: Role }) {
           </p>
           <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
             {role === "student"
-              ? "Trouvez un stage ou un PFE et suivez vos candidatures."
-              : "Publiez vos offres et suivez les candidats."}
+              ? "Find an internship or PFE and track your applications."
+              : "Post your offers and manage candidates."}
           </p>
         </div>
 
         <nav
-          aria-label="Navigation principale"
+          aria-label="Main navigation"
           className="no-scrollbar -mx-1 flex flex-row gap-1 overflow-x-auto px-1 md:mx-0 md:mt-8 md:flex-col md:overflow-visible md:px-0"
         >
           {NAV_ITEMS[role].map((item) => {

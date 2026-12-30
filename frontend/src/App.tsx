@@ -20,31 +20,31 @@ export default function App() {
   return (
     <Routes>
       <Route element={<AuthLayout />}>
-        <Route path="/connexion" element={<LoginPage />} />
-        <Route path="/inscription" element={<RegisterPage />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
       </Route>
 
       <Route element={<AppShell role="student" />}>
-        <Route path="/offres" element={<OffersPage />} />
-        <Route path="/offres/:offerId" element={<OfferDetailPage />} />
-        <Route path="/candidatures" element={<ApplicationsPage />} />
-        <Route path="/profil" element={<ProfilePage />} />
-        <Route path="/profil/cv" element={<CvPage />} />
+        <Route path="/offers" element={<OffersPage />} />
+        <Route path="/offers/:offerId" element={<OfferDetailPage />} />
+        <Route path="/applications" element={<ApplicationsPage />} />
+        <Route path="/profile" element={<ProfilePage />} />
+        <Route path="/profile/cv" element={<CvPage />} />
       </Route>
 
       <Route element={<AppShell role="company" />}>
-        <Route path="/entreprise" element={<CompanyDashboardPage />} />
-        <Route path="/entreprise/profil" element={<CompanyProfilePage />} />
-        <Route path="/entreprise/offres/nouvelle" element={<OfferEditorPage />} />
-        <Route path="/entreprise/offres/:offerId/modifier" element={<OfferEditorPage />} />
+        <Route path="/company" element={<CompanyDashboardPage />} />
+        <Route path="/company/profile" element={<CompanyProfilePage />} />
+        <Route path="/company/offers/new" element={<OfferEditorPage />} />
+        <Route path="/company/offers/:offerId/edit" element={<OfferEditorPage />} />
         <Route
-          path="/entreprise/offres/:offerId/candidatures"
+          path="/company/offers/:offerId/applications"
           element={<CompanyOfferApplicationsPage />}
         />
-        <Route path="/entreprise/candidatures/:applicationId" element={<CandidatePage />} />
+        <Route path="/company/applications/:applicationId" element={<CandidatePage />} />
       </Route>
 
-      <Route path="/" element={<Navigate to="/offres" replace />} />
+      <Route path="/" element={<Navigate to="/offers" replace />} />
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );

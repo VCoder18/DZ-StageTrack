@@ -1,8 +1,8 @@
-# Frontend DZ-StageTrack
+# DZ-StageTrack Frontend
 
-Application React + Vite + TypeScript + Tailwind CSS, avec React Router.
+React + Vite + TypeScript + Tailwind CSS application with React Router.
 
-## Démarrage
+## Getting started
 
 ```bash
 cd frontend
@@ -11,26 +11,26 @@ cp .env.example .env
 npm run dev
 ```
 
-Le serveur de développement écoute sur `http://127.0.0.1:5173` et proxy les appels `/api`
-vers `http://127.0.0.1:8000`.
+The dev server listens on `http://127.0.0.1:5173` and proxies `/api` calls
+to `http://127.0.0.1:8000`.
 
 ## Scripts
 
-| Commande | Rôle |
+| Command | Purpose |
 | --- | --- |
-| `npm run dev` | Serveur de développement Vite |
-| `npm run build` | Vérification TypeScript puis build de production |
-| `npm run preview` | Prévisualisation du build |
+| `npm run dev` | Vite dev server |
+| `npm run build` | TypeScript check then production build |
+| `npm run preview` | Preview the build |
 | `npm run lint` | ESLint |
-| `npm run format` | Prettier sur `src/` |
-| `npm run format:check` | Vérifie le formatage Prettier |
+| `npm run format` | Prettier on `src/` |
+| `npm run format:check` | Check Prettier formatting |
 
 ## Structure
 
 ```text
 src/
-├── api/          client HTTP central (à venir)
-├── components/   layout, marque et composants partagés
-├── lib/          utilitaires
-└── pages/        écrans des espaces étudiant, entreprise et authentification
+├── api/          central HTTP client (coming soon)
+├── components/   layouts, brand and shared components
+├── lib/          utilities
+└── pages/        student, company and auth screens
 ```
