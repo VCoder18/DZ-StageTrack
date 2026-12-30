@@ -1,0 +1,50 @@
+@startuml
+title Diagramme de cas d'utilisation
+
+left to right direction
+
+actor "Opérateur (import)" as Op
+actor "Étudiant" as Et
+actor "Entreprise" as En
+actor "API GitHub publique" as GH
+
+rectangle "DZ-StageTrack" {
+  usecase "Importer écoles\net spécialités" as UC1
+  usecase "Gérer son profil\n/ CV structuré" as UC2
+  usecase "Consulter les\noffres et son\nscore" as UC3
+  usecase "Consulter le\ndétail d'une\noffre" as UC4
+  usecase "Postuler en 1\nclic" as UC5
+  usecase "Vérifier\nl'éligibilité\n(école)" as UC6
+  usecase "Enrichir le\nprofil depuis\nGitHub" as UC7
+  usecase "Retirer sa\ncandidature" as UC8
+  usecase "S'inscrire / se\nconnecter" as UC9
+  usecase "Publier une\noffre" as UC10
+  usecase "Modifier ou\nclôturer une\noffre" as UC11
+  usecase "Faire avancer\nune candidature" as UC12
+  usecase "Consulter la\nfiche d'un\ncandidat" as UC13
+  usecase "Suivre ses\ncandidatures" as UC14
+}
+
+Op --> UC1
+
+Et --> UC2
+Et --> UC3
+Et --> UC4
+Et --> UC5
+Et --> UC7
+Et --> UC8
+Et --> UC9
+Et --> UC14
+
+En --> UC9
+En --> UC10
+En --> UC11
+En --> UC12
+En --> UC13
+En --> UC14
+
+UC5 ..> UC6 : inclut
+UC7 --> GH
+UC12 ..> UC14 : vérifie la machine à états
+
+@enduml

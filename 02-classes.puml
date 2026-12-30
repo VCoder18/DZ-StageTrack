@@ -1,0 +1,178 @@
+@startuml
+title Diagramme de classes
+
+class User {
+  +int id
+  +string email
+  +string password_hash
+  +string role
+  +string full_name
+  +datetime created_at
+}
+
+class GithubCache {
+  +string username
+  +json payload
+  +datetime fetched_at
+}
+
+enum Role {
+  ETUDIANT
+  ENTREPRISE
+}
+
+enum ApplicationStatus {
+  RECEIVED
+  UNDER_REVIEW
+  INTERVIEW
+  ACCEPTED
+  REJECTED
+}
+
+enum OfferStatus {
+  DRAFT
+  PUBLISHED
+  CLOSED
+  EXPIRED
+}
+
+class Company {
+  +int user_id
+  +string name
+  +string sector
+  +string city
+  +string website
+  +string logo_url
+}
+
+class Offer {
+  +int id
+  +int company_id
+  +string title
+  +string description
+  +string city
+  +int duration_months
+  +OfferStatus status
+  +datetime created_at
+  +datetime closes_at
+}
+
+class StudentProfile {
+  +int user_id
+  +string headline
+  +string summary
+  +string level
+  +string city
+  +string github_username
+  +int school_id
+  +int specialty_id
+}
+
+class School {
+  +int id
+  +string name
+  +string city
+}
+
+class Specialty {
+  +int id
+  +int school_id
+  +string name
+}
+
+class Skill {
+  +int id
+  +string canonical
+}
+
+class OfferSkill {
+  +int offer_id
+  +int skill_id
+}
+
+class Application {
+  +int id
+  +int offer_id
+  +int student_id
+  +ApplicationStatus status
+  +string cover_message
+  +datetime created_at
+  +datetime updated_at
+}
+
+class StudentSkill {
+  +int student_id
+  +int skill_id
+}
+
+class Education {
+  +int id
+  +int student_id
+  +string school
+  +string degree
+  +int start_year
+  +int end_year
+}
+
+class Experience {
+  +int id
+  +int student_id
+  +string title
+  +string company
+  +string start_date
+  +string end_date
+  +string description
+}
+
+class ApplicationEvent {
+  +int id
+  +int application_id
+  +ApplicationStatus from_status
+  +ApplicationStatus to_status
+  +int actor_id
+  +datetime created_at
+}
+
+class OfferTargeting {
+  +int offer_id
+  +int school_id
+  +datetime created_at
+}
+
+class Interview {
+  +int id
+  +int application_id
+  +datetime scheduled_at
+  +string mode
+  +string location
+  +int created_by
+  +string notes
+}
+
+User "1" --> "0..1" Company : possède
+User "1" --> "0..1" StudentProfile : possède
+User "1" --> "*" ApplicationEvent : agit
+User "1" --> "*" Interview : convoque
+
+Company "1" --> "*" Offer
+
+Offer "1" --> "*" OfferSkill
+Offer "1" --> "*" OfferTargeting : cible
+Offer "1" --> "*" Application
+
+Skill "1" --> "*" OfferSkill
+Skill "1" --> "*" StudentSkill
+
+StudentProfile "1" --> "*" StudentSkill
+StudentProfile "1" --> "*" Education
+StudentProfile "1" --> "*" Experience
+StudentProfile "1" --> "*" Application
+
+School "1" --> "*" StudentProfile
+School "1" --> "*" Specialty
+School "1" --> "*" OfferTargeting
+
+Application "1" --> "*" ApplicationEvent
+Application "1" --> "*" Interview
+
+@enduml

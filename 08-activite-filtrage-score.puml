@@ -1,0 +1,47 @@
+@startuml
+title Diagramme d'activité — Filtrage par école et calcul du score
+
+start
+:Ouvrir la liste des offres;
+
+if (Utilisateur entreprise ?) then (oui)
+  :Retourner ses offres + nombre de candidatures;
+  :Réponse JSON;
+  stop
+else (non)
+  :Charger les offres actives;
+endif
+
+repeat
+  :Pour chaque offre;
+  if (Liste de compétences exigées vide ?) then (oui)
+    :score = 0\nmatched = missing = vide;
+  else (non)
+    :Normaliser les deux listes\ncasse, espaces, alias;
+    :Intersection des tags;
+    :score = round(100 ×\n|inclus| / |exigés|);
+  endif
+
+  if (L'offre cible des écoles ?) then (non)
+    :eligible = vrai;
+  else (oui)
+    if (L'école de l'étudiant\nest dans la liste ?) then (oui)
+      :eligible = vrai;
+    else (non)
+      :eligible = faux;
+    endif
+  endif
+
+  if (A déjà postulé ?) then (oui)
+    :already_applied = vrai;
+  else (non)
+    :already_applied = faux;
+  endif
+
+  :Construire l'élément :\nscore, matched, missing,\neligible, already_applied;
+repeat while (Pour chaque offre) is (autre offre) not (toutes traitées)
+
+:Réponse JSON;
+stop
+
+@enduml
