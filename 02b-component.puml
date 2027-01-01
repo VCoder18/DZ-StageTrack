@@ -55,6 +55,7 @@ package "Client" {
 package "Backend (FastAPI)" {
   component "REST API\nJWT auth · RBAC" as API
   component "Profiles & CV\nservice" as Profiles
+  component "Media service\ncrop · resize · WebP" as Media
   component "Offers\nservice" as Offers
   component "Applications\nservice" as Applications
   component "Reference Data\nschools · specialties" as Reference
@@ -64,10 +65,12 @@ package "Backend (FastAPI)" {
 }
 
 database "PostgreSQL\nSupabase" as DB
+cloud "Supabase Storage\nmedia bucket" as Storage
 cloud "GitHub API\napi.github.com" as GitHub
 
-SPA --> API : HTTPS / REST JSON\nAuthorization: Bearer
+SPA --> API : HTTPS / REST JSON\nmultipart image upload\nAuthorization: Bearer
 API --> Profiles
+API --> Media : PUT / DELETE\navatar · logo
 API --> Offers
 API --> Applications
 API --> Reference
@@ -78,12 +81,14 @@ Applications ..> Skills : <<use>>
 Profiles ..> GitHubSvc : <<use>>
 
 Profiles --> Persistence
+Media --> Persistence : avatar_path\nlogo_path
 Offers --> Persistence
 Applications --> Persistence
 Reference --> Persistence
 Skills --> Persistence
 GitHubSvc --> Persistence
 
+Media --> Storage : HTTPS (service role)\n512 x 512 WebP
 GitHubSvc --> GitHub : HTTPS, 5 s timeout
 Persistence --> DB : TLS / psycopg 3
 

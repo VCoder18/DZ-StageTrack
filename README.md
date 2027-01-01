@@ -36,6 +36,7 @@ autour des stages et des PFE :
 | --- | --- |
 | Backend | Python, FastAPI |
 | Base de données | PostgreSQL (Supabase) |
+| Stockage des images | Supabase Storage (bucket `media`, avatars et logos 512 x 512 WebP) |
 | Frontend | React + Vite + TypeScript, Tailwind CSS |
 | CI/CD | GitHub Actions, Vercel, Render |
 

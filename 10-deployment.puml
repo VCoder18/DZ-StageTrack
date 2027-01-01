@@ -46,6 +46,13 @@ skinparam database {
   FontColor #064E3B
   FontStyle bold
 }
+skinparam cloud {
+  BackgroundColor #ECFDF5
+  BorderColor #059669
+  BorderThickness 1.5
+  FontColor #064E3B
+  FontStyle bold
+}
 
 node "Browser" {
   artifact "React + Vite\napplication\n(static build)" as App
@@ -63,11 +70,16 @@ node "Supabase — free PostgreSQL" {
   database "PostgreSQL\ndatabase\nusers, offers,\napplications..." as DB
 }
 
+node "Supabase — free Storage" {
+  cloud "media bucket\navatars/ · logos/\n512 x 512 WebP" as Storage
+}
+
 node "api.github.com\n(public profile)" as GH
 
 App --> CDN : HTTPS
-CDN --> API : REST / JSON\nAuthorization: Bearer
+CDN --> API : REST / JSON\nmultipart image upload\nAuthorization: Bearer
 API --> DB : TLS / psycopg 3
+API --> Storage : HTTPS (service role)\nPUT / DELETE object
 API --> GH : HTTPS, 5 s timeout
 
 @enduml

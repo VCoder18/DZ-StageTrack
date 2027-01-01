@@ -88,7 +88,7 @@ class Company {
   +string sector
   +string city
   +string website
-  +string logo_url
+  +string logo_path
 }
 
 class Offer {
@@ -110,6 +110,7 @@ class StudentProfile {
   +string level
   +string city
   +string github_username
+  +string avatar_path
   +int school_id
   +int specialty_id
 }
