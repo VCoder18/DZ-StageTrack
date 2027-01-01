@@ -73,7 +73,7 @@ export function excerpt(text: string, max: number): string {
 
 /** "31 déc. 2026" formatted for the uppercase ref line (OFF-001 · 31 DÉC. 2026). */
 export function offerRefDate(value: string | null | undefined): string {
-  return stripDiacritics(formatDateShort(value)).toUpperCase();
+  return formatDateShort(value).toUpperCase();
 }
 
 export function offerRef(id: number): string {
