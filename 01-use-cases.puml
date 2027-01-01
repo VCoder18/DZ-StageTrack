@@ -1,0 +1,93 @@
+@startuml
+scale 2
+title Use case diagram
+
+skinparam backgroundColor #F8FAFC
+skinparam shadowing false
+skinparam roundCorner 14
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 14
+skinparam defaultFontColor #1E293B
+skinparam defaultLineColor #64748B
+skinparam defaultLineThickness 1.5
+skinparam arrowColor #64748B
+skinparam arrowThickness 1.5
+skinparam titleFontName "DejaVu Sans"
+skinparam titleFontSize 22
+skinparam titleFontColor #0F172A
+skinparam titleFontStyle bold
+skinparam noteBackgroundColor #FEF3C7
+skinparam noteBorderColor #D97706
+skinparam noteBorderThickness 1.5
+skinparam noteFontColor #78350F
+skinparam noteFontSize 13
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #2563EB
+  BorderThickness 1.5
+  FontColor #0F172A
+  FontSize 13
+  FontStyle normal
+}
+skinparam actor {
+  BackgroundColor #EFF6FF
+  BorderColor #2563EB
+  FontColor #0F172A
+  FontSize 14
+  FontStyle bold
+}
+skinparam rectangle {
+  BackgroundColor #F8FAFC
+  BorderColor #94A3B8
+  BorderThickness 1.5
+  FontColor #0F172A
+  FontStyle bold
+}
+
+left to right direction
+
+actor "Operator (import)" as Op
+actor "Student" as Et
+actor "Company" as En
+actor "Public GitHub API" as GH
+
+rectangle "DZ-StageTrack" {
+  usecase "Import schools\nand specialties" as UC1
+  usecase "Manage profile /\nstructured CV" as UC2
+  usecase "Browse offers\nand own score" as UC3
+  usecase "View offer\ndetails" as UC4
+  usecase "Apply in 1\nclick" as UC5
+  usecase "Check\neligibility\n(school)" as UC6
+  usecase "Enrich profile\nfrom GitHub" as UC7
+  usecase "Withdraw\napplication" as UC8
+  usecase "Sign up /\nsign in" as UC9
+  usecase "Publish an\noffer" as UC10
+  usecase "Edit or\nclose an offer" as UC11
+  usecase "Move an\napplication\nforward" as UC12
+  usecase "View a\ncandidate's\nprofile" as UC13
+  usecase "Track own\napplications" as UC14
+}
+
+Op --> UC1
+
+Et --> UC2
+Et --> UC3
+Et --> UC4
+Et --> UC5
+Et --> UC7
+Et --> UC8
+Et --> UC9
+Et --> UC14
+
+En --> UC9
+En --> UC10
+En --> UC11
+En --> UC12
+En --> UC13
+En --> UC14
+
+UC5 ..> UC6 : includes
+UC7 --> GH
+UC12 ..> UC14 : checks state machine
+
+@enduml

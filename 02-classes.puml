@@ -1,5 +1,51 @@
 @startuml
-title Diagramme de classes
+scale 2
+title Class diagram
+
+skinparam backgroundColor #F8FAFC
+skinparam shadowing false
+skinparam roundCorner 12
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 14
+skinparam defaultFontColor #1E293B
+skinparam defaultLineColor #64748B
+skinparam defaultLineThickness 1.5
+skinparam arrowColor #64748B
+skinparam arrowThickness 1.5
+skinparam titleFontName "DejaVu Sans"
+skinparam titleFontSize 22
+skinparam titleFontColor #0F172A
+skinparam titleFontStyle bold
+skinparam nodesep 60
+skinparam ranksep 95
+hide circle
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #CBD5E1
+  BorderThickness 1.5
+  FontColor #0F172A
+  FontSize 14
+  FontStyle bold
+  AttributeFontColor #334155
+  AttributeFontSize 13
+  AttributeFontStyle normal
+}
+skinparam enum {
+  BackgroundColor #ECFDF5
+  BorderColor #059669
+  BorderThickness 1.5
+  FontColor #064E3B
+  FontSize 14
+  FontStyle bold
+  AttributeFontColor #047857
+  AttributeFontSize 13
+  AttributeFontStyle normal
+}
+skinparam classFontColor #0F172A
+skinparam classFontStyle bold
+skinparam classFontSize 14
 
 class User {
   +int id
@@ -16,12 +62,12 @@ class GithubCache {
   +datetime fetched_at
 }
 
-enum Role {
-  ETUDIANT
-  ENTREPRISE
+enum Role #ECFDF5 {
+  STUDENT
+  COMPANY
 }
 
-enum ApplicationStatus {
+enum ApplicationStatus #ECFDF5 {
   RECEIVED
   UNDER_REVIEW
   INTERVIEW
@@ -29,7 +75,7 @@ enum ApplicationStatus {
   REJECTED
 }
 
-enum OfferStatus {
+enum OfferStatus #ECFDF5 {
   DRAFT
   PUBLISHED
   CLOSED
@@ -149,15 +195,15 @@ class Interview {
   +string notes
 }
 
-User "1" --> "0..1" Company : possède
-User "1" --> "0..1" StudentProfile : possède
-User "1" --> "*" ApplicationEvent : agit
-User "1" --> "*" Interview : convoque
+User "1" --> "0..1" Company : owns
+User "1" --> "0..1" StudentProfile : owns
+User "1" --> "*" ApplicationEvent : acts
+User "1" --> "*" Interview : schedules
 
 Company "1" --> "*" Offer
 
 Offer "1" --> "*" OfferSkill
-Offer "1" --> "*" OfferTargeting : cible
+Offer "1" --> "*" OfferTargeting : targets
 Offer "1" --> "*" Application
 
 Skill "1" --> "*" OfferSkill

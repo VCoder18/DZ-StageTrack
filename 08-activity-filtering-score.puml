@@ -1,0 +1,83 @@
+@startuml
+scale 2
+title Activity diagram — School filtering and score computation
+
+skinparam backgroundColor #F8FAFC
+skinparam shadowing false
+skinparam roundCorner 14
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 14
+skinparam defaultFontColor #1E293B
+skinparam defaultLineColor #64748B
+skinparam defaultLineThickness 1.5
+skinparam arrowColor #64748B
+skinparam arrowThickness 1.5
+skinparam titleFontName "DejaVu Sans"
+skinparam titleFontSize 22
+skinparam titleFontColor #0F172A
+skinparam titleFontStyle bold
+skinparam noteBackgroundColor #FEF3C7
+skinparam noteBorderColor #D97706
+skinparam noteBorderThickness 1.5
+skinparam noteFontColor #78350F
+skinparam noteFontSize 13
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #93C5FD
+  BorderThickness 1.5
+  FontColor #0F172A
+  FontSize 13
+  DiamondBackgroundColor #EFF6FF
+  DiamondBorderColor #2563EB
+  DiamondBorderThickness 1.5
+  DiamondFontColor #0F172A
+  StartColor #0F172A
+  EndColor #0F172A
+  ArrowColor #64748B
+  ArrowThickness 1.5
+}
+
+start
+:Open the offers list;
+
+if (Company user?) then (yes)
+  :Return its offers + application counts;
+  :JSON response;
+  stop
+else (no)
+  :Load active offers;
+endif
+
+repeat
+  :For each offer;
+  if (Required skills list empty?) then (yes)
+    :score = 0\nmatched = missing = empty;
+  else (no)
+    :Normalize both lists\ncase, spaces, aliases;
+    :Tag intersection;
+    :score = round(100 ×\n|matched| / |required|);
+  endif
+
+  if (Offer targets schools?) then (no)
+    :eligible = true;
+  else (yes)
+    if (Student's school\nis in the list?) then (yes)
+      :eligible = true;
+    else (no)
+      :eligible = false;
+    endif
+  endif
+
+  if (Already applied?) then (yes)
+    :already_applied = true;
+  else (no)
+    :already_applied = false;
+  endif
+
+  :Build the item:\nscore, matched, missing,\neligible, already_applied;
+repeat while (For each offer) is (another offer) not (all processed)
+
+:JSON response;
+stop
+
+@enduml

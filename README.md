@@ -35,7 +35,7 @@ autour des stages et des PFE :
 | Couche | Choix |
 | --- | --- |
 | Backend | Python, FastAPI |
-| Base de données | PostgreSQL (Neon ou Supabase) |
+| Base de données | PostgreSQL (Supabase) |
 | Frontend | React + Vite + TypeScript, Tailwind CSS |
 | CI/CD | GitHub Actions, Vercel, Render |
 

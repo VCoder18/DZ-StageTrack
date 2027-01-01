@@ -1,0 +1,88 @@
+@startuml
+scale 2
+title Sequence diagram — Student profile and GitHub enrichment
+
+skinparam backgroundColor #F8FAFC
+skinparam shadowing false
+skinparam roundCorner 12
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 14
+skinparam defaultFontColor #1E293B
+skinparam defaultLineColor #94A3B8
+skinparam defaultLineThickness 1.5
+skinparam arrowColor #2563EB
+skinparam arrowThickness 1.5
+skinparam titleFontName "DejaVu Sans"
+skinparam titleFontSize 22
+skinparam titleFontColor #0F172A
+skinparam titleFontStyle bold
+skinparam noteBackgroundColor #FEF3C7
+skinparam noteBorderColor #D97706
+skinparam noteBorderThickness 1.5
+skinparam noteFontColor #78350F
+skinparam noteFontSize 13
+skinparam sequenceMessageAlign center
+skinparam sequence {
+  ArrowColor #2563EB
+  ArrowThickness 1.5
+  LifeLineBorderColor #CBD5E1
+  LifeLineBackgroundColor #F1F5F9
+  ParticipantBorderColor #2563EB
+  ParticipantBorderThickness 1.5
+  ParticipantBackgroundColor #EFF6FF
+  ParticipantFontColor #0F172A
+  ParticipantFontStyle bold
+  ActorBorderColor #2563EB
+  ActorBorderThickness 1.5
+  ActorBackgroundColor #EFF6FF
+  ActorFontColor #0F172A
+  ActorFontStyle bold
+  GroupBorderColor #CBD5E1
+  GroupBorderThickness 1.2
+  GroupBackgroundColor #FFFFFF
+  GroupHeaderBackgroundColor #E2E8F0
+  GroupFontColor #0F172A
+  GroupFontStyle bold
+  DividerBackgroundColor #E2E8F0
+  DividerBorderColor #CBD5E1
+}
+
+actor "Student" as E
+participant "React Frontend" as F
+participant "FastAPI API" as A
+participant "Skills service" as S
+participant "PostgreSQL" as P
+participant "api.github.com" as G
+
+E -> F : saves profile (skills, school...)
+F -> A : PUT /api/students/me (JWT)
+A -> A : Pydantic validation + student RBAC
+A -> S : normalize_all(skills)
+S --> A : canonical tags (js -> javascript)
+A -> P : replaces profile, education, experience, tags
+P --> A : OK
+A --> F : 200 StudentProfileOut
+
+E -> F : clicks "Enrich from GitHub"
+F -> A : GET /api/students/me/github
+A -> P : SELECT github_cache WHERE username
+
+alt cache younger than 24 h
+  P --> A : fresh payload
+  A --> F : 200 {source: "cache"}
+else cache missing or expired
+  A -> G : GET /users/{login} + /repos (timeout 5 s)
+  alt GitHub responds
+    G --> A : profile + repositories
+    A -> P : UPSERT github_cache
+    A --> F : 200 {source: "github"}
+  else error / timeout / rate limit
+    alt stale cache available
+      A --> F : 200 {source: "stale"} (old data)
+    else no cache
+      A --> F : 200 {source: "unavailable"}
+    end
+  end
+end
+
+@enduml

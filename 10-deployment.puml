@@ -1,0 +1,73 @@
+@startuml
+scale 2
+title Deployment diagram
+
+left to right direction
+
+skinparam backgroundColor #F8FAFC
+skinparam shadowing false
+skinparam roundCorner 14
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 14
+skinparam defaultFontColor #1E293B
+skinparam defaultLineColor #64748B
+skinparam defaultLineThickness 1.5
+skinparam arrowColor #64748B
+skinparam arrowThickness 1.5
+skinparam titleFontName "DejaVu Sans"
+skinparam titleFontSize 22
+skinparam titleFontColor #0F172A
+skinparam titleFontStyle bold
+skinparam node {
+  BackgroundColor #F8FAFC
+  BorderColor #CBD5E1
+  BorderThickness 1.5
+  FontColor #0F172A
+  FontStyle bold
+}
+skinparam component {
+  BackgroundColor #EFF6FF
+  BorderColor #2563EB
+  BorderThickness 1.5
+  FontColor #0F172A
+  FontStyle bold
+}
+skinparam artifact {
+  BackgroundColor #FFFFFF
+  BorderColor #2563EB
+  BorderThickness 1.5
+  FontColor #0F172A
+  FontStyle normal
+}
+skinparam database {
+  BackgroundColor #ECFDF5
+  BorderColor #059669
+  BorderThickness 1.5
+  FontColor #064E3B
+  FontStyle bold
+}
+
+node "Browser" {
+  artifact "React + Vite\napplication\n(static build)" as App
+}
+
+node "Vercel — free tier" {
+  artifact "CDN / static\nhosting\nstagetrack.vercel.app" as CDN
+}
+
+node "Render — free Web Service" {
+  component "FastAPI /\nUvicorn API\nJWT, RBAC,\nOpenAPI /docs" as API
+}
+
+node "Supabase — free PostgreSQL" {
+  database "PostgreSQL\ndatabase\nusers, offers,\napplications..." as DB
+}
+
+node "api.github.com\n(public profile)" as GH
+
+App --> CDN : HTTPS
+CDN --> API : REST / JSON\nAuthorization: Bearer
+API --> DB : TLS / psycopg 3
+API --> GH : HTTPS, 5 s timeout
+
+@enduml

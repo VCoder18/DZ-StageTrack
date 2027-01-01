@@ -1,0 +1,90 @@
+@startuml
+scale 2
+title Component diagram
+
+skinparam backgroundColor #F8FAFC
+skinparam shadowing false
+skinparam roundCorner 14
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 14
+skinparam defaultFontColor #1E293B
+skinparam defaultLineColor #64748B
+skinparam defaultLineThickness 1.5
+skinparam arrowColor #64748B
+skinparam arrowThickness 1.5
+skinparam titleFontName "DejaVu Sans"
+skinparam titleFontSize 22
+skinparam titleFontColor #0F172A
+skinparam titleFontStyle bold
+skinparam nodesep 55
+skinparam ranksep 80
+skinparam packageStyle folder
+skinparam package {
+  BackgroundColor #F8FAFC
+  BorderColor #94A3B8
+  BorderThickness 1.5
+  FontColor #0F172A
+  FontStyle bold
+}
+skinparam component {
+  BackgroundColor #FFFFFF
+  BorderColor #2563EB
+  BorderThickness 1.5
+  FontColor #0F172A
+  FontStyle normal
+}
+skinparam database {
+  BackgroundColor #ECFDF5
+  BorderColor #059669
+  BorderThickness 1.5
+  FontColor #064E3B
+  FontStyle bold
+}
+skinparam cloud {
+  BackgroundColor #FEF3C7
+  BorderColor #D97706
+  BorderThickness 1.5
+  FontColor #78350F
+  FontStyle bold
+}
+
+package "Client" {
+  component "React Frontend\nVite · TypeScript · Tailwind" as SPA
+}
+
+package "Backend (FastAPI)" {
+  component "REST API\nJWT auth · RBAC" as API
+  component "Profiles & CV\nservice" as Profiles
+  component "Offers\nservice" as Offers
+  component "Applications\nservice" as Applications
+  component "Reference Data\nschools · specialties" as Reference
+  component "Skills & Matching\nservice" as Skills
+  component "GitHub\nservice" as GitHubSvc
+  component "Persistence\nSQLAlchemy models" as Persistence
+}
+
+database "PostgreSQL\nSupabase" as DB
+cloud "GitHub API\napi.github.com" as GitHub
+
+SPA --> API : HTTPS / REST JSON\nAuthorization: Bearer
+API --> Profiles
+API --> Offers
+API --> Applications
+API --> Reference
+
+Profiles ..> Skills : <<use>>
+Offers ..> Skills : <<use>>
+Applications ..> Skills : <<use>>
+Profiles ..> GitHubSvc : <<use>>
+
+Profiles --> Persistence
+Offers --> Persistence
+Applications --> Persistence
+Reference --> Persistence
+Skills --> Persistence
+GitHubSvc --> Persistence
+
+GitHubSvc --> GitHub : HTTPS, 5 s timeout
+Persistence --> DB : TLS / psycopg 3
+
+@enduml

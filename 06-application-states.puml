@@ -1,0 +1,61 @@
+@startuml
+scale 2
+title State transition diagram — Application
+
+skinparam backgroundColor #F8FAFC
+skinparam shadowing false
+skinparam roundCorner 14
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 14
+skinparam defaultFontColor #1E293B
+skinparam defaultLineColor #64748B
+skinparam defaultLineThickness 1.5
+skinparam arrowColor #64748B
+skinparam arrowThickness 1.5
+skinparam titleFontName "DejaVu Sans"
+skinparam titleFontSize 22
+skinparam titleFontColor #0F172A
+skinparam titleFontStyle bold
+skinparam noteBackgroundColor #FEF3C7
+skinparam noteBorderColor #D97706
+skinparam noteBorderThickness 1.5
+skinparam noteFontColor #78350F
+skinparam noteFontSize 13
+skinparam state {
+  BackgroundColor #FFFFFF
+  BorderColor #2563EB
+  BorderThickness 1.5
+  FontColor #0F172A
+  FontSize 14
+  FontStyle bold
+  StartColor #0F172A
+  EndColor #0F172A
+}
+
+state RECEIVED
+state UNDER_REVIEW
+state INTERVIEW
+state ACCEPTED
+state REJECTED
+
+[*] --> RECEIVED : application submitted (1 click)
+RECEIVED --> UNDER_REVIEW : application review
+RECEIVED --> REJECTED : rejection
+UNDER_REVIEW --> INTERVIEW : interview invitation
+UNDER_REVIEW --> REJECTED : rejection
+INTERVIEW --> ACCEPTED : agreement from both parties
+INTERVIEW --> REJECTED : rejection after interview
+ACCEPTED --> [*]
+REJECTED --> [*]
+
+note bottom of ACCEPTED
+  Terminal state: no outgoing
+  transition is allowed.
+end note
+
+note bottom of REJECTED
+  Terminal state: no outgoing
+  transition is allowed.
+end note
+
+@enduml
