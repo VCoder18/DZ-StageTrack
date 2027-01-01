@@ -36,6 +36,32 @@ export function countLabel(count: number, singular: string, plural = `${singular
   return `${count} ${count > 1 ? plural : singular}`;
 }
 
+const FRENCH_NUMBERS = [
+  "Zéro",
+  "Un",
+  "Deux",
+  "Trois",
+  "Quatre",
+  "Cinq",
+  "Six",
+  "Sept",
+  "Huit",
+  "Neuf",
+  "Dix",
+];
+
+/** "Un", "Deux", … for user-facing validation summaries (digits above ten). */
+export function frenchNumberWord(count: number): string {
+  return FRENCH_NUMBERS[count] ?? String(count);
+}
+
+/** "Un champ est à corriger …" / "Deux champs sont à corriger …". */
+export function fieldsToFix(count: number, ending: string): string {
+  return count <= 1
+    ? `Un champ est à corriger ${ending}.`
+    : `${frenchNumberWord(count)} champs sont à corriger ${ending}.`;
+}
+
 /** Truncate at a word boundary when possible, appending an ellipsis. */
 export function excerpt(text: string, max: number): string {
   const normalized = text.trim().replace(/\s+/g, " ");
