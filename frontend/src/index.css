@@ -18,18 +18,19 @@
     --radix-slate-11: 96 100 108;
     --radix-slate-12: 28 32 36;
 
-    --radix-iris-1: 253 253 255;
-    --radix-iris-2: 248 248 255;
-    --radix-iris-3: 240 241 254;
-    --radix-iris-4: 230 231 255;
-    --radix-iris-5: 218 220 255;
-    --radix-iris-6: 203 205 255;
-    --radix-iris-7: 184 186 248;
-    --radix-iris-8: 155 158 240;
-    --radix-iris-9: 91 91 214;
-    --radix-iris-10: 81 81 205;
-    --radix-iris-11: 87 83 198;
-    --radix-iris-12: 39 41 98;
+    /* Royal Blue 1..12 (primary accent of the approved auth design) */
+    --radix-royal-1: 250 252 255;
+    --radix-royal-2: 244 248 255;
+    --radix-royal-3: 232 241 255;
+    --radix-royal-4: 214 230 255;
+    --radix-royal-5: 191 214 255;
+    --radix-royal-6: 163 194 251;
+    --radix-royal-7: 127 168 245;
+    --radix-royal-8: 79 133 236;
+    --radix-royal-9: 37 99 235;
+    --radix-royal-10: 29 78 216;
+    --radix-royal-11: 30 64 175;
+    --radix-royal-12: 21 44 107;
 
     --radix-red-1: 255 252 252;
     --radix-red-2: 255 247 247;
@@ -78,14 +79,14 @@
     --card-foreground: var(--foreground);
     --popover: var(--white);
     --popover-foreground: var(--foreground);
-    --primary: var(--radix-iris-9);
+    --primary: var(--radix-royal-9);
     --primary-foreground: var(--white);
     --secondary: var(--radix-slate-3);
     --secondary-foreground: var(--radix-slate-12);
     --muted: var(--radix-slate-3);
     --muted-foreground: var(--radix-slate-11);
-    --accent: var(--radix-iris-3);
-    --accent-foreground: var(--radix-iris-11);
+    --accent: var(--radix-royal-3);
+    --accent-foreground: var(--radix-royal-11);
     --destructive: var(--radix-red-9);
     --destructive-foreground: var(--white);
     --success: var(--radix-jade-9);
@@ -94,7 +95,22 @@
     --warning-foreground: var(--radix-amber-12);
     --border: var(--radix-slate-6);
     --input: var(--radix-slate-6);
-    --ring: var(--radix-iris-8);
+    --ring: var(--radix-royal-8);
+    --placeholder: var(--radix-slate-10);
+    --disabled: var(--radix-slate-9);
+    --border-subtle: var(--radix-slate-4);
+    --border-strong: var(--radix-slate-7);
+    --border-stronger: var(--radix-slate-8);
+    --disabled-border: var(--radix-slate-5);
+    --ring-soft: var(--radix-royal-4);
+    --destructive-text: var(--radix-red-11);
+    --destructive-text-strong: var(--radix-red-12);
+    --destructive-border: var(--radix-red-6);
+    --destructive-border-strong: var(--radix-red-8);
+    --success-text: var(--radix-jade-11);
+    --success-text-strong: var(--radix-jade-12);
+    --success-border: var(--radix-jade-6);
+    --warning-text: var(--radix-amber-11);
     --radius: 0.625rem;
   }
 
@@ -112,8 +128,8 @@
   }
 
   ::selection {
-    background-color: rgb(var(--radix-iris-4));
-    color: rgb(var(--radix-iris-12));
+    background-color: rgb(var(--radix-royal-4));
+    color: rgb(var(--radix-royal-12));
   }
 
   :focus-visible {
@@ -139,5 +155,19 @@
   .no-scrollbar {
     -ms-overflow-style: none;
     scrollbar-width: none;
+  }
+
+  /* Auth screens (ST-39 / ST-40) live on the Royal Blue token set. */
+  .auth-scope {
+    font-family: "Inter Tight", Inter, ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+    color: rgb(var(--foreground));
+    background-color: #ffffff;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .auth-scope ::selection {
+    background-color: rgb(var(--radix-royal-3));
+    color: rgb(var(--radix-royal-12));
   }
 }
