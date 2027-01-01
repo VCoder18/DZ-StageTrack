@@ -1,5 +1,5 @@
 @startuml
-title Diagramme de classes
+title Class diagram
 
 class User {
   +int id
@@ -17,8 +17,8 @@ class GithubCache {
 }
 
 enum Role {
-  ETUDIANT
-  ENTREPRISE
+  STUDENT
+  COMPANY
 }
 
 enum ApplicationStatus {
@@ -149,15 +149,15 @@ class Interview {
   +string notes
 }
 
-User "1" --> "0..1" Company : possède
-User "1" --> "0..1" StudentProfile : possède
-User "1" --> "*" ApplicationEvent : agit
-User "1" --> "*" Interview : convoque
+User "1" --> "0..1" Company : owns
+User "1" --> "0..1" StudentProfile : owns
+User "1" --> "*" ApplicationEvent : acts
+User "1" --> "*" Interview : schedules
 
 Company "1" --> "*" Offer
 
 Offer "1" --> "*" OfferSkill
-Offer "1" --> "*" OfferTargeting : cible
+Offer "1" --> "*" OfferTargeting : targets
 Offer "1" --> "*" Application
 
 Skill "1" --> "*" OfferSkill

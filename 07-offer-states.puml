@@ -1,0 +1,30 @@
+@startuml
+title State transition diagram — Offer
+
+state DRAFT
+state PUBLISHED
+state CLOSED
+state EXPIRED
+
+[*] --> DRAFT : offer created
+DRAFT --> PUBLISHED : normalized skills\n+ known schools
+DRAFT --> [*] : abandoned
+PUBLISHED --> CLOSED : closed by the company
+PUBLISHED --> EXPIRED : closing date passed
+CLOSED --> [*]
+EXPIRED --> [*]
+
+note right of CLOSED
+  No new application accepted.
+  Existing applications remain
+  viewable, but can no longer
+  move forward (except rejection).
+end note
+
+note right of EXPIRED
+  Automatic transition,
+  computed on read:
+  no scheduled job.
+end note
+
+@enduml
