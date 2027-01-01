@@ -3,9 +3,9 @@ import { PagePlaceholder } from "@/components/PagePlaceholder";
 export default function CandidatePage() {
   return (
     <PagePlaceholder
-      eyebrow="Company space"
-      title="Candidate profile"
-      description="Review the profile, CV and application history."
+      eyebrow="Espace entreprise"
+      title="Profil du candidat"
+      description="Consultez le profil, le CV et l'historique de candidature."
     />
   );
 }

@@ -1,10 +1,19 @@
 # API client
 
-Central HTTP client for the frontend:
+Central HTTP layer for the frontend:
 
-- `client.ts` — `request<T>()` with `Authorization: Bearer` from `tokenStore`,
-  `ApiError(status, message)` (status `0` = network failure) and FastAPI detail parsing.
-- `index.ts` — typed auth endpoints (`api.register`, `api.login`, `api.me`) and the
-  `Role` / `User` / `AuthSession` types.
+- `client.ts`: `request<T>()` attaches `Authorization: Bearer` from `tokenStore`,
+  supports JSON and multipart bodies (no forced JSON header for `FormData`), maps
+  FastAPI failures to `ApiError(status, message, fieldErrors)` (status `0` = network
+  failure) and exposes `isNetworkError` / `errorMessage`.
+- `types.ts`: shared request and response contracts (auth, profiles, media uploads,
+  schools/specialties, offers).
+- `index.ts`: typed endpoints grouped on `api`:
+  - auth: `register`, `login`, `me`
+  - referential: `schools`, `specialties` (Jira route with prototype fallback)
+  - student: `studentProfile`, `saveStudentProfile`, `uploadAvatar`, `deleteAvatar`
+  - company: `companyProfile`, `saveCompanyProfile`, `uploadLogo`, `deleteLogo`
+  - offers: `offers`, `offer`, `createOffer`, `updateOffer`, `closeOffer`, `applyToOffer`
 
-Add new resource calls in `index.ts` using `request<T>()`.
+Add new calls in `index.ts` through `request<T>()`; keep UI copy and error mapping in
+the pages or feature components.

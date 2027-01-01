@@ -9,8 +9,8 @@ const alertVariants = cva(
   {
     variants: {
       tone: {
-        destructive: "border-destructive-border bg-[#fff7f7]",
-        success: "border-success-border bg-[#f4fbf7]",
+        destructive: "border-destructive-border bg-red-2",
+        success: "border-success-border bg-jade-2",
       },
     },
     defaultVariants: {
@@ -30,8 +30,8 @@ const TEXT_TONE: Record<string, string> = {
 };
 
 const ICON_TONE: Record<string, string> = {
-  destructive: "text-[#e5484d]",
-  success: "text-[#29a383]",
+  destructive: "text-red-9",
+  success: "text-jade-9",
 };
 
 export interface AlertProps

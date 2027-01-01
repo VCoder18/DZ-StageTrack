@@ -1,22 +1,19 @@
-import * as React from "react";
-import { Link } from "react-router-dom";
+import type { ReactNode } from "react";
 import { CircleAlert, Eye, EyeOff } from "lucide-react";
 
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Select } from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
-
-/** Exact server-driven 409 copy; rendered with an inline link to /login. */
-export const EMAIL_TAKEN_ERROR = "Cette adresse est déjà utilisée. Connectez-vous plutôt.";
 
 interface FieldErrorProps {
   id: string;
-  children: React.ReactNode;
+  children: ReactNode;
 }
 
 /** Inline field error: Lucide circle-alert + red-11 message, announced as an alert. */
 export function FieldError({ id, children }: FieldErrorProps) {
-  const isTaken = children === EMAIL_TAKEN_ERROR;
   return (
     <p
       id={id}
@@ -25,25 +22,10 @@ export function FieldError({ id, children }: FieldErrorProps) {
     >
       <CircleAlert
         aria-hidden="true"
-        className="mt-[3px] h-[14px] w-[14px] shrink-0 text-[#e5484d]"
+        className="mt-[3px] h-[14px] w-[14px] shrink-0 text-red-9"
         strokeWidth={1.8}
       />
-      <span>
-        {isTaken ? (
-          <>
-            Cette adresse est déjà utilisée.{" "}
-            <Link
-              to="/login"
-              className="font-semibold text-destructive-text underline underline-offset-2 hover:text-destructive-text-strong"
-            >
-              Connectez-vous
-            </Link>{" "}
-            plutôt.
-          </>
-        ) : (
-          children
-        )}
-      </span>
+      <span>{children}</span>
     </p>
   );
 }
@@ -53,18 +35,31 @@ interface FieldFrameProps {
   label: string;
   error?: string;
   hint?: string;
-  children: React.ReactNode;
+  errorSuffix?: ReactNode;
+  className?: string;
+  children: ReactNode;
 }
 
-function FieldFrame({ id, label, error, hint, children }: FieldFrameProps) {
+export function FieldFrame({
+  id,
+  label,
+  error,
+  hint,
+  errorSuffix,
+  className,
+  children,
+}: FieldFrameProps) {
   return (
-    <div className="flex w-full flex-col gap-2">
+    <div className={cn("flex w-full flex-col gap-2", className)}>
       <Label htmlFor={id} className="text-sm leading-5">
         {label}
       </Label>
       {children}
       {error ? (
-        <FieldError id={`${id}-error`}>{error}</FieldError>
+        <FieldError id={`${id}-error`}>
+          {error}
+          {errorSuffix ? <> {errorSuffix}</> : null}
+        </FieldError>
       ) : hint ? (
         <p id={`${id}-hint`} className="text-[13px] leading-[1.4] text-muted-foreground">
           {hint}
@@ -80,15 +75,17 @@ function describedBy(id: string, error?: string, hint?: string) {
   return undefined;
 }
 
-export interface TextFieldProps extends Omit<
-  React.InputHTMLAttributes<HTMLInputElement>,
-  "id" | "className"
-> {
+interface FieldSharedProps {
   id: string;
   label: string;
   error?: string;
   hint?: string;
+  errorSuffix?: ReactNode;
   className?: string;
+}
+
+export interface TextFieldProps
+  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "id" | "className">, FieldSharedProps {
   inputRef?: React.Ref<HTMLInputElement>;
 }
 
@@ -98,12 +95,13 @@ export function TextField({
   label,
   error,
   hint,
+  errorSuffix,
   className,
   inputRef,
   ...inputProps
 }: TextFieldProps) {
   return (
-    <FieldFrame id={id} label={label} error={error} hint={hint}>
+    <FieldFrame id={id} label={label} error={error} hint={hint} errorSuffix={errorSuffix}>
       <Input
         ref={inputRef}
         id={id}
@@ -116,17 +114,77 @@ export function TextField({
   );
 }
 
-export interface PasswordFieldProps extends Omit<
-  React.InputHTMLAttributes<HTMLInputElement>,
-  "id" | "type" | "className"
-> {
-  id: string;
-  label: string;
-  error?: string;
-  hint?: string;
+export interface TextareaFieldProps
+  extends
+    Omit<React.TextareaHTMLAttributes<HTMLTextAreaElement>, "id" | "className">,
+    FieldSharedProps {
+  textareaRef?: React.Ref<HTMLTextAreaElement>;
+}
+
+export function TextareaField({
+  id,
+  label,
+  error,
+  hint,
+  errorSuffix,
+  className,
+  textareaRef,
+  ...textareaProps
+}: TextareaFieldProps) {
+  return (
+    <FieldFrame id={id} label={label} error={error} hint={hint} errorSuffix={errorSuffix}>
+      <Textarea
+        ref={textareaRef}
+        id={id}
+        className={className}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={describedBy(id, error, hint)}
+        {...textareaProps}
+      />
+    </FieldFrame>
+  );
+}
+
+export interface SelectFieldProps
+  extends
+    Omit<React.SelectHTMLAttributes<HTMLSelectElement>, "id" | "className">,
+    FieldSharedProps {
+  selectRef?: React.Ref<HTMLSelectElement>;
+}
+
+export function SelectField({
+  id,
+  label,
+  error,
+  hint,
+  errorSuffix,
+  className,
+  selectRef,
+  children,
+  ...selectProps
+}: SelectFieldProps) {
+  return (
+    <FieldFrame id={id} label={label} error={error} hint={hint} errorSuffix={errorSuffix}>
+      <Select
+        ref={selectRef}
+        id={id}
+        className={className}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={describedBy(id, error, hint)}
+        {...selectProps}
+      >
+        {children}
+      </Select>
+    </FieldFrame>
+  );
+}
+
+export interface PasswordFieldProps
+  extends
+    Omit<React.InputHTMLAttributes<HTMLInputElement>, "id" | "type" | "className">,
+    FieldSharedProps {
   shown: boolean;
   onToggleShown: () => void;
-  className?: string;
   inputRef?: React.Ref<HTMLInputElement>;
 }
 
@@ -136,6 +194,7 @@ export function PasswordField({
   label,
   error,
   hint,
+  errorSuffix,
   shown,
   onToggleShown,
   className,
@@ -144,7 +203,7 @@ export function PasswordField({
   ...inputProps
 }: PasswordFieldProps) {
   return (
-    <FieldFrame id={id} label={label} error={error} hint={hint}>
+    <FieldFrame id={id} label={label} error={error} hint={hint} errorSuffix={errorSuffix}>
       <div className="relative">
         <Input
           ref={inputRef}
@@ -167,7 +226,7 @@ export function PasswordField({
             "absolute right-1.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-md transition-colors",
             "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
             "disabled:pointer-events-none disabled:opacity-50",
-            error ? "text-[#e5484d] hover:text-[#ce2c31]" : "text-[#8b8d98] hover:text-foreground",
+            error ? "text-red-9 hover:text-red-11" : "text-slate-9 hover:text-foreground",
           )}
         >
           {shown ? (

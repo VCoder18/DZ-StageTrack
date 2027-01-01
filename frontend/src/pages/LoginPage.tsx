@@ -7,7 +7,7 @@ import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { AuthShell } from "@/components/auth/AuthShell";
-import { PasswordField, TextField } from "@/components/auth/fields";
+import { PasswordField, TextField } from "@/components/ui/field";
 import { EMAIL_RE, INVALID_EMAIL } from "@/components/auth/validation";
 import { cn } from "@/lib/utils";
 
