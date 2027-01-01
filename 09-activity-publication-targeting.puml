@@ -1,0 +1,36 @@
+@startuml
+title Activity diagram — Publishing an offer and targeting schools
+
+start
+if (Company role?) then (no)
+  :403: access denied;
+  stop
+else (yes)
+endif
+
+label input
+:Enter title, description, city, duration, skills;
+if (Valid input?) then (no)
+  :Show errors field by field;
+  goto input
+else (yes)
+  :Normalize skills case, spaces, aliases;
+endif
+
+label targeting
+if (Targeted schools?) then (all)
+  :Save the offer + offer_skills;
+else (a list)
+  if (All schools exist?) then (no)
+    :422: unknown school;
+    goto targeting
+  else (yes)
+    :Save the offer + offer_skills + offer_targetings;
+  endif
+endif
+
+:Status = PUBLISHED;
+:Offer visible to the relevant students;
+stop
+
+@enduml

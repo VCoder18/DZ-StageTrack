@@ -1,0 +1,42 @@
+@startuml
+title Sequence diagram — Student profile and GitHub enrichment
+
+actor "Student" as E
+participant "React Frontend" as F
+participant "FastAPI API" as A
+participant "Skills service" as S
+participant "PostgreSQL" as P
+participant "api.github.com" as G
+
+E -> F : saves profile (skills, school...)
+F -> A : PUT /api/students/me (JWT)
+A -> A : Pydantic validation + student RBAC
+A -> S : normalize_all(skills)
+S --> A : canonical tags (js -> javascript)
+A -> P : replaces profile, education, experience, tags
+P --> A : OK
+A --> F : 200 StudentProfileOut
+
+E -> F : clicks "Enrich from GitHub"
+F -> A : GET /api/students/me/github
+A -> P : SELECT github_cache WHERE username
+
+alt cache younger than 24 h
+  P --> A : fresh payload
+  A --> F : 200 {source: "cache"}
+else cache missing or expired
+  A -> G : GET /users/{login} + /repos (timeout 5 s)
+  alt GitHub responds
+    G --> A : profile + repositories
+    A -> P : UPSERT github_cache
+    A --> F : 200 {source: "github"}
+  else error / timeout / rate limit
+    alt stale cache available
+      A --> F : 200 {source: "stale"} (old data)
+    else no cache
+      A --> F : 200 {source: "unavailable"}
+    end
+  end
+end
+
+@enduml

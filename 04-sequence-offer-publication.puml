@@ -1,0 +1,33 @@
+@startuml
+title Sequence diagram — Publishing an offer
+
+actor "Company" as En
+participant "React Frontend" as F
+participant "FastAPI API" as A
+participant "Offers service" as S
+participant "PostgreSQL" as P
+
+En -> F : fills in the offer form
+F -> A : POST /api/offers (JWT)
+A -> A : Pydantic validation + company RBAC
+
+alt user is not a company
+  A --> F : 403 insufficient role
+else company role
+  A -> S : normalize_all(required skills)
+  S --> A : canonical tags (js -> javascript)
+  A -> P : SELECT schools WHERE id IN (targeted schools)
+  alt one school is unknown
+    P --> A : incomplete list
+    A --> F : 422 unknown school
+  else all schools exist
+    A -> P : INSERT offer + offer_skills + offer_targetings
+    P --> A : offer id
+    A --> F : 201 offer published
+  end
+  opt empty school list
+    note over F, P : The offer applies to all schools\n(no offer_targetings row)
+  end
+end
+
+@enduml

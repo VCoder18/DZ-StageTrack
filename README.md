@@ -18,7 +18,7 @@ Projet de Génie Logiciel — 2026
 | --- | --- |
 | Badreddine SAIDANI | UI/UX Designer & Frontend Developer |
 | Ali BELLACHE | Backend Developer & Database Administrator |
-| Abdelmalek ALLAOUA | SCRUM Master, Product Owner, QA Tester |
+| Abdel Malek ALLAOUA | SCRUM Master, Product Owner, QA Tester |
 
 ## Sujet
 
@@ -51,7 +51,8 @@ cp .env.example .env
 
 ## Suivi de projet
 
-Le suivi de travail se fait sur Jira Free (projet `ST`, accès membres) :
+Ce board public est le miroir conforme du suivi de travail sur Jira Free
+(projet `ST`, accès membres) :
 <https://stagetrack.atlassian.net/jira/software/c/projects/ST/boards/2>
 
 Jira Free utilise

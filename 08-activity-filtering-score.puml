@@ -1,0 +1,47 @@
+@startuml
+title Activity diagram — School filtering and score computation
+
+start
+:Open the offers list;
+
+if (Company user?) then (yes)
+  :Return its offers + application counts;
+  :JSON response;
+  stop
+else (no)
+  :Load active offers;
+endif
+
+repeat
+  :For each offer;
+  if (Required skills list empty?) then (yes)
+    :score = 0\nmatched = missing = empty;
+  else (no)
+    :Normalize both lists\ncase, spaces, aliases;
+    :Tag intersection;
+    :score = round(100 ×\n|matched| / |required|);
+  endif
+
+  if (Offer targets schools?) then (no)
+    :eligible = true;
+  else (yes)
+    if (Student's school\nis in the list?) then (yes)
+      :eligible = true;
+    else (no)
+      :eligible = false;
+    endif
+  endif
+
+  if (Already applied?) then (yes)
+    :already_applied = true;
+  else (no)
+    :already_applied = false;
+  endif
+
+  :Build the item:\nscore, matched, missing,\neligible, already_applied;
+repeat while (For each offer) is (another offer) not (all processed)
+
+:JSON response;
+stop
+
+@enduml
