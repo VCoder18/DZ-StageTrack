@@ -2,6 +2,8 @@
 
 # DZ-StageTrack
 
+[![CI](https://github.com/VCoder18/DZ-StageTrack/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/VCoder18/DZ-StageTrack/actions/workflows/ci.yml)
+
 **Portail de stages et de PFE pour les étudiants et les entreprises algériennes.**
 
 Projet de Génie Logiciel — 2026
@@ -49,12 +51,7 @@ cp .env.example .env
 
 ## Suivi de projet
 
-Tableau Scrum public — 2 Sprints, Backlog produit pour le Sprint 2 puis 4 colonnes
-(À faire · En cours · En revue · Terminé) :
-<https://trello.com/b/Xe0oFdtk/dz-stagetrack-sprint-board>
-
-Ce board public est le miroir conforme du suivi de travail sur Jira Free
-(projet `ST`, accès membres) :
+Le suivi de travail se fait sur Jira Free (projet `ST`, accès membres) :
 <https://stagetrack.atlassian.net/jira/software/c/projects/ST/boards/2>
 
 Jira Free utilise
