@@ -1,0 +1,94 @@
+@startuml
+scale 2
+title Sequence diagram — Avatar and company logo upload
+
+skinparam backgroundColor #F8FAFC
+skinparam shadowing false
+skinparam roundCorner 12
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 14
+skinparam defaultFontColor #1E293B
+skinparam defaultLineColor #94A3B8
+skinparam defaultLineThickness 1.5
+skinparam arrowColor #2563EB
+skinparam arrowThickness 1.5
+skinparam titleFontName "DejaVu Sans"
+skinparam titleFontSize 22
+skinparam titleFontColor #0F172A
+skinparam titleFontStyle bold
+skinparam noteBackgroundColor #FEF3C7
+skinparam noteBorderColor #D97706
+skinparam noteBorderThickness 1.5
+skinparam noteFontColor #78350F
+skinparam noteFontSize 13
+skinparam sequenceMessageAlign center
+skinparam sequence {
+  ArrowColor #2563EB
+  ArrowThickness 1.5
+  LifeLineBorderColor #CBD5E1
+  LifeLineBackgroundColor #F1F5F9
+  ParticipantBorderColor #2563EB
+  ParticipantBorderThickness 1.5
+  ParticipantBackgroundColor #EFF6FF
+  ParticipantFontColor #0F172A
+  ParticipantFontStyle bold
+  ActorBorderColor #2563EB
+  ActorBorderThickness 1.5
+  ActorBackgroundColor #EFF6FF
+  ActorFontColor #0F172A
+  ActorFontStyle bold
+  GroupBorderColor #CBD5E1
+  GroupBorderThickness 1.2
+  GroupBackgroundColor #FFFFFF
+  GroupHeaderBackgroundColor #E2E8F0
+  GroupFontColor #0F172A
+  GroupFontStyle bold
+  DividerBackgroundColor #E2E8F0
+  DividerBorderColor #CBD5E1
+}
+
+actor "Student / Company" as U
+participant "React Frontend" as F
+participant "FastAPI API" as A
+participant "Media service" as M
+participant "Supabase Storage" as S
+participant "PostgreSQL" as P
+
+== Upload avatar or logo ==
+
+U -> F : selects an image file
+F -> F : validate JPEG / PNG / WebP\nmax 5 MB, then open 1:1 crop
+U -> F : confirms crop
+F -> F : resize to 512 x 512\nWebP (JPEG fallback)
+F -> A : PUT /api/students/me/avatar\nmultipart "file", JWT\n(or /api/companies/me/logo)
+A -> A : authenticate + role guard\n(student / company)
+
+alt invalid type, size or image
+  A --> F : 413 / 415 / 422\n{detail: French message}
+  F --> U : inline error with cause + fix
+else valid image
+  A -> M : replace avatar or logo\n(owner id, file bytes)
+  M -> M : decode, auto-orient\ncenter crop, 512 x 512 WebP
+  M -> S : PUT media/avatars/{user_id}/{uuid}.webp\n(service role)\n[or media/logos/{user_id}/{uuid}.webp]
+  S --> M : 200 object created
+  M -> P : UPDATE avatar_path / logo_path\n(never a URL)
+  P --> M : OK
+  M -> S : DELETE previous object (best effort)
+  M --> A : path + public URL
+  A --> F : 200 {avatar_path, avatar_url}\n(or {logo_path, logo_url})
+  F --> U : preview updated + success message
+end
+
+== Remove avatar or logo ==
+
+U -> F : clicks "Retirer"
+F -> A : DELETE /api/students/me/avatar\n(or /api/companies/me/logo)
+A -> M : clear avatar or logo (owner id)
+M -> P : SET avatar_path / logo_path = NULL
+P --> M : OK
+M -> S : DELETE object (best effort)
+M --> A : cleared
+A --> F : 204 No Content
+F --> U : initials or building fallback
+
+@enduml
