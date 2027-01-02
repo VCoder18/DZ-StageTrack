@@ -23,11 +23,12 @@ générées à partir d'elles.
 | Séquence | Publication d'une offre + ciblage des écoles | `04-sequence-offer-publication` |
 | Séquence | Candidature et changement de statut | `05-sequence-application` |
 | États-transitions | Cycle de vie d'une offre | `07-offer-states` |
+| Activité | Publication d'une offre + ciblage des écoles | `09-activity-publication-targeting` |
 | Séquence | Upload / suppression d'un avatar ou logo | `11-sequence-avatar-logo-upload` |
 
-La publication d'une offre est couverte par le diagramme de séquence
-`04-sequence-offer-publication` ; l'ancienne activité `09-activity-publication-targeting`,
-qui décrivait le même flux, a été retirée pour éviter un doublon.
+Les diagrammes `04-sequence-offer-publication` (séquence) et
+`09-activity-publication-targeting` (activité) sont deux vues UML complémentaires
+du même flux : interactions API d'un côté, règles de décision de l'autre.
 
 ## Conventions du diagramme de classes
 
