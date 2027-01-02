@@ -35,9 +35,3 @@ backend/.venv/
 backend/__pycache__/
 *.pyc
 backend/.env
-
-# Backend Python
-backend/.venv/
-backend/__pycache__/
-*.pyc
-backend/.env

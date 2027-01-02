@@ -3,6 +3,12 @@
 # DZ-StageTrack
 
 [![CI](https://github.com/VCoder18/DZ-StageTrack/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/VCoder18/DZ-StageTrack/actions/workflows/ci.yml)
+[![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![React 18](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)](https://react.dev/)
+[![TypeScript 5](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Tailwind CSS 3](https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
 
 **Portail de stages et de PFE pour les étudiants et les entreprises algériennes.**
 
@@ -117,5 +123,8 @@ Exemples : `feat(auth): ajout de la connexion par e-mail`,
 
 ## Documentation
 
-Dans `/docs` : modélisation UML, décisions d'architecture, guide de
-déploiement et rapports de sprint.
+Dans `/docs` :
+
+- [Modélisation UML](docs/uml/README.md) — sources PlantUML et rendus PNG dans `docs/uml/` ;
+- [Format du référentiel écoles/spécialités](docs/DATA.md) — CSV d'import `data/referentiel_ecoles.csv` ;
+- décisions d'architecture, guide de déploiement et rapports de sprint (à venir).
