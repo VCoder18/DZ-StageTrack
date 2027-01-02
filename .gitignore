@@ -26,6 +26,18 @@ coverage/
 .DS_Store
 Thumbs.db
 
-# --- Travail local, jamais versionné ---
+# --- Local work, never committed ---
 KANBAN.md
 _prototype/
+
+# Backend Python
+backend/.venv/
+backend/__pycache__/
+*.pyc
+backend/.env
+
+# Backend Python
+backend/.venv/
+backend/__pycache__/
+*.pyc
+backend/.env
