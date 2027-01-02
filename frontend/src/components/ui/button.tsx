@@ -14,14 +14,15 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default: "bg-primary text-primary-foreground hover:bg-royal-10 active:bg-royal-11",
-        destructive: "bg-destructive text-destructive-foreground hover:bg-[#dc3e42]",
+        destructive: "bg-destructive text-destructive-foreground hover:bg-red-10",
         outline: "border border-input bg-card text-foreground hover:bg-royal-2",
-        secondary: "bg-secondary text-secondary-foreground hover:bg-[#e8e8ec]",
+        secondary: "bg-secondary text-secondary-foreground hover:bg-slate-4",
         ghost: "text-foreground hover:bg-secondary",
         link: "text-royal-11 underline-offset-4 hover:underline",
       },
       size: {
         default: "h-12 px-6",
+        md: "h-11 px-5",
         sm: "h-9 px-4 text-sm",
         lg: "h-12 px-8",
         icon: "h-10 w-10",
@@ -51,7 +52,10 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(
       ref={ref}
       className={cn(
         buttonVariants({ variant, size }),
-        loading && "bg-royal-10 hover:bg-royal-10 disabled:opacity-100",
+        loading &&
+          variant !== "destructive" &&
+          "bg-royal-10 hover:bg-royal-10 disabled:opacity-100",
+        loading && variant === "destructive" && "bg-red-10 disabled:opacity-100",
         className,
       )}
       disabled={asChild ? undefined : disabled || loading}

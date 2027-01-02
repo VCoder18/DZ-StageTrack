@@ -8,9 +8,14 @@ import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { AuthShell } from "@/components/auth/AuthShell";
-import { EMAIL_TAKEN_ERROR, PasswordField, TextField } from "@/components/auth/fields";
 import { RoleCard } from "@/components/auth/RoleCard";
-import { validateEmail, validateFullName, validatePassword } from "@/components/auth/validation";
+import {
+  EMAIL_TAKEN_ERROR,
+  validateEmail,
+  validateFullName,
+  validatePassword,
+} from "@/components/auth/validation";
+import { PasswordField, TextField } from "@/components/ui/field";
 import { cn } from "@/lib/utils";
 
 interface RegisterErrors {
@@ -234,6 +239,19 @@ export default function RegisterPage() {
             onChange={(event) => changeEmail(event.target.value)}
             onBlur={() => setErrors((prev) => ({ ...prev, email: validateEmail(email) }))}
             error={errors.email}
+            errorSuffix={
+              errors.email === EMAIL_TAKEN_ERROR ? (
+                <>
+                  <Link
+                    to="/login"
+                    className="font-semibold text-destructive-text underline underline-offset-2 hover:text-destructive-text-strong"
+                  >
+                    Connectez-vous
+                  </Link>{" "}
+                  plutôt.
+                </>
+              ) : undefined
+            }
             disabled={submitting}
             inputRef={emailRef}
           />

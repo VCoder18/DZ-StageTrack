@@ -12,8 +12,8 @@ export function PagePlaceholder({
   return (
     <div>
       <PageHeader eyebrow={eyebrow} title={title} description={description} />
-      <div className="rounded-xl border border-dashed border-border bg-card p-6 text-sm leading-relaxed text-muted-foreground sm:p-8">
-        This screen is ready to be wired to the API and completed in upcoming sprints.
+      <div className="rounded-2xl border border-dashed border-slate-6 bg-card p-6 text-sm leading-relaxed text-slate-11 sm:p-8">
+        Cet écran sera relié à l'API dans un prochain sprint.
       </div>
     </div>
   );

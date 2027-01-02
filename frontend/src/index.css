@@ -156,7 +156,43 @@
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
+}
 
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+  }
+
+  .no-print,
+  .app-shell-sidebar,
+  .app-shell-topbar,
+  .app-shell-mobile {
+    display: none !important;
+  }
+
+  .app-shell-main,
+  .app-shell-content {
+    margin: 0 !important;
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  .cv-preview {
+    max-width: none !important;
+    width: 100% !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+
+  @page {
+    margin: 16mm;
+  }
+}
+
+@layer utilities {
   /* Auth screens (ST-39 / ST-40) live on the Royal Blue token set. */
   .auth-scope {
     font-family: "Inter Tight", Inter, ui-sans-serif, system-ui, "Segoe UI", sans-serif;

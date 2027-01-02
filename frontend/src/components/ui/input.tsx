@@ -21,9 +21,9 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(function Input(
         "shadow-[0_1px_2px_rgba(0,0,51,0.04)] transition-[border-color,box-shadow]",
         "placeholder:text-placeholder file:border-0 file:bg-transparent file:text-sm file:font-medium",
         "focus-visible:border-ring focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-royal-4",
-        "aria-[invalid=true]:border-destructive-border-strong aria-[invalid=true]:ring-[3px] aria-[invalid=true]:ring-[#ffdbdc]",
-        "aria-[invalid=true]:focus-visible:border-destructive-border-strong aria-[invalid=true]:focus-visible:ring-[#ffdbdc]",
-        "disabled:cursor-not-allowed disabled:border-disabled-border disabled:bg-[#f9f9fb] disabled:text-muted-foreground disabled:opacity-100",
+        "aria-[invalid=true]:border-destructive-border-strong aria-[invalid=true]:ring-[3px] aria-[invalid=true]:ring-red-4",
+        "aria-[invalid=true]:focus-visible:border-destructive-border-strong aria-[invalid=true]:focus-visible:ring-red-4",
+        "disabled:cursor-not-allowed disabled:border-disabled-border disabled:bg-slate-2 disabled:text-muted-foreground disabled:opacity-100",
         "sm:text-[15px]",
         className,
       )}

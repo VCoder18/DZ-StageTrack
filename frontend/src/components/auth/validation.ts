@@ -1,6 +1,7 @@
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export const INVALID_EMAIL = "Adresse email invalide, par exemple nom@ecole.dz.";
+export const EMAIL_TAKEN_ERROR = "Cette adresse est déjà utilisée.";
 
 /** Register form validation (empty email is reported as invalid). */
 export function validateEmail(value: string): string | undefined {
