@@ -1,5 +1,51 @@
 @startuml
+scale 2
 title Class diagram
+
+skinparam backgroundColor #F8FAFC
+skinparam shadowing false
+skinparam roundCorner 12
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 14
+skinparam defaultFontColor #1E293B
+skinparam defaultLineColor #64748B
+skinparam defaultLineThickness 1.5
+skinparam arrowColor #64748B
+skinparam arrowThickness 1.5
+skinparam titleFontName "DejaVu Sans"
+skinparam titleFontSize 22
+skinparam titleFontColor #0F172A
+skinparam titleFontStyle bold
+skinparam nodesep 60
+skinparam ranksep 95
+hide circle
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #CBD5E1
+  BorderThickness 1.5
+  FontColor #0F172A
+  FontSize 14
+  FontStyle bold
+  AttributeFontColor #334155
+  AttributeFontSize 13
+  AttributeFontStyle normal
+}
+skinparam enum {
+  BackgroundColor #ECFDF5
+  BorderColor #059669
+  BorderThickness 1.5
+  FontColor #064E3B
+  FontSize 14
+  FontStyle bold
+  AttributeFontColor #047857
+  AttributeFontSize 13
+  AttributeFontStyle normal
+}
+skinparam classFontColor #0F172A
+skinparam classFontStyle bold
+skinparam classFontSize 14
 
 class User {
   +int id
@@ -16,12 +62,12 @@ class GithubCache {
   +datetime fetched_at
 }
 
-enum Role {
+enum Role #ECFDF5 {
   STUDENT
   COMPANY
 }
 
-enum ApplicationStatus {
+enum ApplicationStatus #ECFDF5 {
   RECEIVED
   UNDER_REVIEW
   INTERVIEW
@@ -29,7 +75,7 @@ enum ApplicationStatus {
   REJECTED
 }
 
-enum OfferStatus {
+enum OfferStatus #ECFDF5 {
   DRAFT
   PUBLISHED
   CLOSED
@@ -42,7 +88,7 @@ class Company {
   +string sector
   +string city
   +string website
-  +string logo_url
+  +string logo_path
 }
 
 class Offer {
@@ -64,6 +110,7 @@ class StudentProfile {
   +string level
   +string city
   +string github_username
+  +string avatar_path
   +int school_id
   +int specialty_id
 }

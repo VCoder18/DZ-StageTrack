@@ -1,5 +1,41 @@
 @startuml
+scale 2
 title Activity diagram — Publishing an offer and targeting schools
+
+skinparam backgroundColor #F8FAFC
+skinparam shadowing false
+skinparam roundCorner 14
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 14
+skinparam defaultFontColor #1E293B
+skinparam defaultLineColor #64748B
+skinparam defaultLineThickness 1.5
+skinparam arrowColor #64748B
+skinparam arrowThickness 1.5
+skinparam titleFontName "DejaVu Sans"
+skinparam titleFontSize 22
+skinparam titleFontColor #0F172A
+skinparam titleFontStyle bold
+skinparam noteBackgroundColor #FEF3C7
+skinparam noteBorderColor #D97706
+skinparam noteBorderThickness 1.5
+skinparam noteFontColor #78350F
+skinparam noteFontSize 13
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #93C5FD
+  BorderThickness 1.5
+  FontColor #0F172A
+  FontSize 13
+  DiamondBackgroundColor #EFF6FF
+  DiamondBorderColor #2563EB
+  DiamondBorderThickness 1.5
+  DiamondFontColor #0F172A
+  StartColor #0F172A
+  EndColor #0F172A
+  ArrowColor #64748B
+  ArrowThickness 1.5
+}
 
 start
 if (Company role?) then (no)
@@ -8,26 +44,22 @@ if (Company role?) then (no)
 else (yes)
 endif
 
-label input
-:Enter title, description, city, duration, skills;
-if (Valid input?) then (no)
-  :Show errors field by field;
-  goto input
-else (yes)
-  :Normalize skills case, spaces, aliases;
-endif
+repeat :Enter title, description, city, duration, skills;
+backward :Show errors field by field;
+repeat while (Valid input?) is (no) not (yes)
+:Normalize skills case, spaces, aliases;
 
-label targeting
-if (Targeted schools?) then (all)
-  :Save the offer + offer_skills;
-else (a list)
-  if (All schools exist?) then (no)
-    :422: unknown school;
-    goto targeting
-  else (yes)
-    :Save the offer + offer_skills + offer_targetings;
+repeat
+  if (Targeted schools?) then (all)
+    :Save the offer + offer_skills;
+  else (a list)
+    if (All schools exist?) then (no)
+      :422: unknown school;
+    else (yes)
+      :Save the offer + offer_skills + offer_targetings;
+    endif
   endif
-endif
+repeat while (Valid targeting?) is (no) not (yes)
 
 :Status = PUBLISHED;
 :Offer visible to the relevant students;

@@ -37,7 +37,8 @@ autour des stages et des PFE :
 | Couche | Choix |
 | --- | --- |
 | Backend | Python, FastAPI |
-| Base de données | PostgreSQL (Neon ou Supabase) |
+| Base de données | PostgreSQL (Supabase) |
+| Stockage des images | Supabase Storage (bucket `media`, avatars et logos 512 x 512 WebP) |
 | Frontend | React + Vite + TypeScript, Tailwind CSS |
 | CI/CD | GitHub Actions, Vercel, Render |
 
