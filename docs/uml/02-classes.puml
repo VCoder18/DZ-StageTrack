@@ -48,8 +48,8 @@ skinparam classFontStyle bold
 skinparam classFontSize 14
 
 class User {
-  +int id
-  +string email
+  +int id {PK}
+  +string email {unique}
   +string password_hash
   +string role
   +string full_name
@@ -57,7 +57,7 @@ class User {
 }
 
 class GithubCache {
-  +string username
+  +string username {PK}
   +json payload
   +datetime fetched_at
 }
@@ -83,7 +83,7 @@ enum OfferStatus #ECFDF5 {
 }
 
 class Company {
-  +int user_id
+  +int user_id {PK, FK}
   +string name
   +string sector
   +string city
@@ -92,8 +92,8 @@ class Company {
 }
 
 class Offer {
-  +int id
-  +int company_id
+  +int id {PK}
+  +int company_id {FK}
   +string title
   +string description
   +string city
@@ -104,43 +104,43 @@ class Offer {
 }
 
 class StudentProfile {
-  +int user_id
+  +int user_id {PK, FK}
   +string headline
   +string summary
   +string level
   +string city
   +string github_username
   +string avatar_path
-  +int school_id
-  +int specialty_id
+  +int school_id {FK}
+  +int specialty_id {FK}
 }
 
 class School {
-  +int id
+  +int id {PK}
   +string name
   +string city
 }
 
 class Specialty {
-  +int id
-  +int school_id
+  +int id {PK}
+  +int school_id {FK}
   +string name
 }
 
 class Skill {
-  +int id
-  +string canonical
+  +int id {PK}
+  +string canonical {unique}
 }
 
 class OfferSkill {
-  +int offer_id
-  +int skill_id
+  +int offer_id {PK, FK}
+  +int skill_id {PK, FK}
 }
 
 class Application {
-  +int id
-  +int offer_id
-  +int student_id
+  +int id {PK}
+  +int offer_id {FK}
+  +int student_id {FK}
   +ApplicationStatus status
   +string cover_message
   +datetime created_at
@@ -148,13 +148,13 @@ class Application {
 }
 
 class StudentSkill {
-  +int student_id
-  +int skill_id
+  +int student_id {PK, FK}
+  +int skill_id {PK, FK}
 }
 
 class Education {
-  +int id
-  +int student_id
+  +int id {PK}
+  +int student_id {FK}
   +string school
   +string degree
   +int start_year
@@ -162,8 +162,8 @@ class Education {
 }
 
 class Experience {
-  +int id
-  +int student_id
+  +int id {PK}
+  +int student_id {FK}
   +string title
   +string company
   +string start_date
@@ -172,27 +172,27 @@ class Experience {
 }
 
 class ApplicationEvent {
-  +int id
-  +int application_id
+  +int id {PK}
+  +int application_id {FK}
   +ApplicationStatus from_status
   +ApplicationStatus to_status
-  +int actor_id
+  +int actor_id {FK}
   +datetime created_at
 }
 
 class OfferTargeting {
-  +int offer_id
-  +int school_id
+  +int offer_id {PK, FK}
+  +int school_id {PK, FK}
   +datetime created_at
 }
 
 class Interview {
-  +int id
-  +int application_id
+  +int id {PK}
+  +int application_id {FK}
   +datetime scheduled_at
   +string mode
   +string location
-  +int created_by
+  +int created_by {FK}
   +string notes
 }
 
@@ -218,8 +218,24 @@ StudentProfile "1" --> "*" Application
 School "1" --> "*" StudentProfile
 School "1" --> "*" Specialty
 School "1" --> "*" OfferTargeting
+Specialty "1" --> "*" StudentProfile : declared in
 
 Application "1" --> "*" ApplicationEvent
 Application "1" --> "*" Interview
+
+note bottom of School
+  UNIQUE (name, city)
+  after normalization (trim, lower-case)
+end note
+
+note bottom of Specialty
+  UNIQUE (school_id, name)
+  after normalization (trim, lower-case)
+end note
+
+note bottom of Application
+  UNIQUE (offer_id, student_id)
+  one application per offer per student
+end note
 
 @enduml
